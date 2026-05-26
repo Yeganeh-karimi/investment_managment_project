@@ -1,8 +1,8 @@
+
 import type { Metadata } from 'next'
 import localFont from 'next/font/local'
 import './globals.css'
-import Header from '@/components/layout/header/Header';
-import Footer from '@/components/layout/Footer';
+
 
 
 const vazirFont = localFont({
@@ -54,11 +54,11 @@ const vazirFont = localFont({
       style: 'normal',
     },
   ],
-  
+
   display: 'swap',
-  
+
   variable: '--font-vazir',
-  
+
   fallback: [
     'Tahoma',
     'Segoe UI',
@@ -67,10 +67,10 @@ const vazirFont = localFont({
     'BlinkMacSystemFont',
     'sans-serif'
   ],
-  
+
   preload: true,
-  
- 
+
+
 })
 
 export const metadata: Metadata = {
@@ -89,16 +89,13 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html 
-      lang="fa" 
-      dir="rtl" 
+    <html
+      lang="fa"
+      dir="rtl"
       className={`${vazirFont.variable} ${vazirFont.className}`}
     >
-      
       <body>
-        <Header />
         {children}
-        <Footer/>
       </body>
     </html>
   )

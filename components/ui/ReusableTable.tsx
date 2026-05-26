@@ -31,7 +31,7 @@ type ReusableTableProps<T> = {
   onRowClick?: (row: T) => void
   emptyMessage?: string
   enableFilter?: boolean
-  enableSort?: boolean
+  enableSort?: true,
   enablePagination?: boolean
   itemsPerPage?: number
   currentPage?: number
@@ -41,11 +41,11 @@ type ReusableTableProps<T> = {
 export function ReusableTable<T extends Record<string, unknown>>({ 
   data, 
   columns, 
-  title = "لیست موارد",
+  title ,
   onRowClick,
   emptyMessage = "هیچ داده‌ای یافت نشد",
   enableFilter = true,
-  enableSort = true,
+  enableSort,
   enablePagination = false,
   itemsPerPage = 10,
   currentPage: externalCurrentPage,
@@ -105,7 +105,7 @@ export function ReusableTable<T extends Record<string, unknown>>({
   return (
     <div className="bg-white border border-gray-100 rounded-xl shadow-sm overflow-hidden">
       <div className="px-6 py-5 border-b border-gray-50 flex flex-wrap gap-4 items-center justify-between">
-        <h3 className="text-lg font-bold text-galaxy-blue">{title}</h3>
+       {title && <h3 className="text-lg font-bold text-galaxy-blue">{title}</h3>}
         
         <div className="flex gap-2">
           {enableFilter && hasFilterableColumns && (
