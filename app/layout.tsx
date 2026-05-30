@@ -72,11 +72,14 @@ const vazirFont = localFont({
 })
 
 export const metadata: Metadata = {
-  title: 'سایت مدیریت سرمایه',
-  description: 'سیستم مدیریت سرمایه و سرمایه‌گذاری',
-  authors: [{ name: 'Yeganeh Karimi' }],
-  viewport: 'width=device-width, initial-scale=1',
-}
+  title: {
+    template: "%s | مدیریت سرمایه گذاری",
+    default: " مدیریت سرمایه گذاری",
+  },
+
+  description:
+    "این پلتفرم برای مدیریت سرمایه گذاری، تحلیل بازار و بررسی دارایی‌ها طراحی شده است.",
+};
 
 export default function RootLayout({
   children,
