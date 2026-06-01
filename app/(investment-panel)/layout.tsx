@@ -1,11 +1,7 @@
 "use client"
-import { SidebarProvider } from "@/components/ui/sidebar"
+import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar"
 import AppSidebar from "@/components/layouts/Sidebar"
-import { Separator } from "@/components/ui/separator"
 import { TooltipProvider } from "@/components/ui/tooltip"
-import { Metadata } from "next"
-
-
 
 export default function DashboardLayout({
   children,
@@ -14,17 +10,21 @@ export default function DashboardLayout({
 }) {
 
   return (
-    
-    <TooltipProvider> 
-      <SidebarProvider>
-        <div className="flex min-h-screen">
-          <AppSidebar />
-          <Separator orientation="vertical" />
-          <main className="flex-1 p-6">
-            {children}
-          </main>
-        </div>
-      </SidebarProvider>
-    </TooltipProvider>
+    <div>
+      <TooltipProvider> 
+        <SidebarProvider defaultOpen={true}>
+          
+          <div className="flex min-h-screen">
+            <AppSidebar />
+           
+            <main className="flex-1 flex flex-col">
+              <div className="p-6">
+                {children}
+              </div>
+            </main>
+          </div>
+        </SidebarProvider>
+      </TooltipProvider>
+    </div>
   )
 }

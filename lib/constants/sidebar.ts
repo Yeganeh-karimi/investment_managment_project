@@ -1,5 +1,5 @@
 'use client'
-import { Sidebar, SubItem} from '../types/sidebar-types';
+import { Sidebar} from '../types/sidebar-types';
 import {
   Folder,
   WalletCards,
