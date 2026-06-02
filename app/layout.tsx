@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import localFont from 'next/font/local'
 import './globals.css'
+import Header from '@/components/layout/header/Header';
+import Footer from '@/components/layout/Footer';
 
 
 const vazirFont = localFont({
@@ -92,8 +94,11 @@ export default function RootLayout({
       dir="rtl" 
       className={`${vazirFont.variable} ${vazirFont.className}`}
     >
+      
       <body>
+        <Header />
         {children}
+        <Footer/>
       </body>
     </html>
   )
