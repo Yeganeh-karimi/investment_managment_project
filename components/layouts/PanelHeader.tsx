@@ -1,0 +1,22 @@
+"use client";
+
+export default function PanelHeader() {
+  return (
+    <header className="h-18 flex-shrink-0 w-full bg-white/80 backdrop-blur-md border-b border-gray-200 flex items-center justify-between px-4 lg:px-8 z-20">
+      
+      <div className="flex items-center gap-4">
+        <button className="lg:hidden p-2 rounded-lg hover:bg-gray-100 text-gray-600 transition-colors" />
+
+        <h2 className="text-xl font-bold text-gray-800 whitespace-nowrap">
+          داشبورد مالی
+        </h2>
+
+        <div className="h-6 w-px bg-gray-300 hidden md:block" />
+
+        <p className="text-gray-500 text-sm hidden md:block">
+          چهارشنبه، ۱۲ اردیبهشت ۱۴۰۳
+        </p>
+      </div>
+    </header>
+  );
+}
