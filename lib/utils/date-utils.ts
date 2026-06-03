@@ -1,20 +1,17 @@
-export const getFormattedPersianDate = (
-  date: Date = new Date(),
-  options: {
-    separator?: string;
-    numbers?: 'fa' | 'en';
-  } = { separator: '، ', numbers: 'fa' }
-): string => {
-  const { separator, numbers } = options;
-  const dayName = date.toLocaleDateString('fa-IR', { weekday: 'long' });
-  const day = numbers === 'fa' 
-    ? date.getDate().toLocaleString('fa-IR') 
-    : date.getDate().toString();
-  const month = date.toLocaleDateString('fa-IR', { month: 'long' });
-  const year = date.toLocaleDateString('fa-IR', { year: 'numeric' });
-  return `${dayName}${separator}${day} ${month} ${year}`;
-};
-
-export const getTodayPersianDate = (): string => {
-  return getFormattedPersianDate();
-};
+export function getPersianDate(): string {
+  const now = new Date();
+  const formatter = new Intl.DateTimeFormat("fa-IR", {
+    weekday: "long",
+    day: "numeric", 
+    month: "long",
+    year: "numeric"
+  });
+  
+  const parts = formatter.formatToParts(now);
+  const order = ["weekday", "day", "month", "year"];
+  const result = order.map(key => 
+    parts.find(p => p.type === key)?.value
+  ).join(" ");
+  
+  return result;
+}
