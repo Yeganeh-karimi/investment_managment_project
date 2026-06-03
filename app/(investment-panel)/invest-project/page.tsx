@@ -1,8 +1,21 @@
+'use client';
+import PanelContentHeader from "@/components/ui/PanelContentHeader";
+import { Button } from "@/components/ui/button"; 
+import { Plus } from "lucide-react";
 
-export default function SomePage() {
+export default function InvestmentProjectsPage() {
   return (
-    <div>
-  
+    <div className="flex-1 overflow-y-auto space-y-8 sm:p-2 sm:space-y-10 lg:p-4 lg:space-y-12">
+      <div className="flex flex-col sm:flex-row justify-between items-center mb-8 sm:mb-10 lg:mb-12 space-y-4 sm:space-y-0">
+        <PanelContentHeader 
+          title="پروژه‌های سرمایه‌گذاری"
+          description="لیست پروژه‌های سرمایه‌گذاری شده با نمای کلی عملکرد"
+        />
+        <Button variant="default" className="flex items-center gap-2 sm:w-auto bg-primary text-gray-100 hover:text-gray-100" size={"lg"}>
+          <Plus className="h-4 w-4" /> 
+          افزودن پروژه جدید 
+        </Button>
+      </div>
     </div>
-  )
+  );
 }
