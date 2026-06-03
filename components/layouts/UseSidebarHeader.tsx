@@ -11,7 +11,6 @@ export default function UseSidebarHeader() {
   const { isMobile, state, toggleSidebar } = useSidebar();
 
   const isCollapsed = state === "collapsed" && !isMobile;
-
   return (
     <SidebarHeader className="border-b border-gray-200 pb-4">
       <SidebarMenu>
@@ -23,7 +22,7 @@ export default function UseSidebarHeader() {
           {isCollapsed ? (
             <button
               onClick={toggleSidebar}
-              className="flex items-center justify-center"
+              className="flex items-center justify-center h-12"
             >
               <div className="size-9 bg-purple-100 rounded-xl flex items-center justify-center shadow-sm">
                 <div className="size-4 bg-primary rounded-full" />
@@ -44,7 +43,6 @@ export default function UseSidebarHeader() {
                   </div>
                 </div>
               </SidebarMenuButton>
-
               <SidebarTrigger className="shrink-0 text-gray-600 hover:text-gray-600" />
             </>
           )}

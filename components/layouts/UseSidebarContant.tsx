@@ -44,7 +44,7 @@ export default function UseSidebarContant(){
                       asChild={!hasSubItems}
                       isActive={isActive}
                       tooltip={item.title}
-                      className={isActive ? "bg-primary/10 text-primary font-medium" : ""}
+                      className={isActive ? "bg-primary-50 text-primary font-medium" : ""}
                       onClick={() => hasSubItems && toggleMenu(item.title)}
                     >
                       {hasSubItems ? (
