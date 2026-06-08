@@ -1,21 +1,33 @@
-'use client';
-import PanelContentHeader from "@/components/ui/PanelContentHeader";
-import { Button } from "@/components/ui/button"; 
-import { Plus } from "lucide-react";
+"use client"
+import { ReusableTable } from "@/components/ui/ReusableTable"
+import { INVEST_PROJECT_PAGE_TABLES } from "@/lib/constants/InvestProjectPageTable"
+import { INVEST_PROJECT_COLUMNS } from "@/components/pages/investProjectTable"
+import PanelContentHeader from "@/components/ui/PanelContentHeader"
+import { Button } from "@/components/ui/button"
+import { Plus } from "lucide-react"
 
-export default function InvestmentProjectsPage() {
+export default function InvestProjectsPage() {
   return (
-    <div className="flex-1 overflow-y-auto space-y-8 sm:p-2 sm:space-y-10 lg:p-4 lg:space-y-12">
+    <div className="flex-1 overflow-y-auto p-4 space-y-8 sm:p-6 sm:space-y-10 lg:p-8 lg:space-y-12">
       <div className="flex flex-col sm:flex-row justify-between items-center mb-8 sm:mb-10 lg:mb-12 space-y-4 sm:space-y-0">
         <PanelContentHeader 
           title="پروژه‌های سرمایه‌گذاری"
           description="لیست پروژه‌های سرمایه‌گذاری شده با نمای کلی عملکرد"
         />
-        <Button variant="default" className="flex items-center gap-2 sm:w-auto bg-primary text-gray-100 hover:text-gray-100" size={"lg"}>
+        <Button variant="default" size={"lg"} className="flex items-center text-gray-50 gap-2 sm:w-auto">
           <Plus className="h-4 w-4" /> 
           افزودن پروژه جدید 
         </Button>
       </div>
+
+      <ReusableTable
+        data={INVEST_PROJECT_PAGE_TABLES}
+        columns={INVEST_PROJECT_COLUMNS}
+        title="لیست پروژه‌های سرمایه‌گذاری"
+        onRowClick={(project) => console.log("clicked", project)}
+        enableFilter={true}
+        enableSort={true}
+      />
     </div>
-  );
+  )
 }
