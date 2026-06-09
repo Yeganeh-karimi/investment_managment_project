@@ -5,6 +5,9 @@ import { INVEST_PROJECT_COLUMNS } from "@/components/pages/investProjectTable"
 import PanelContentHeader from "@/components/ui/PanelContentHeader"
 import { Button } from "@/components/ui/button"
 import { Plus } from "lucide-react"
+import { INVEST_CARD } from '@/lib/constants/card';
+import Card from "@/components/ui/Card"
+
 
 export default function InvestProjectsPage() {
   return (
@@ -19,7 +22,25 @@ export default function InvestProjectsPage() {
           افزودن پروژه جدید 
         </Button>
       </div>
-
+      
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {INVEST_CARD.map((card) => (
+          <Card  
+            key={card.id}
+            data={card}
+            mapping={{
+              title: 'title',   
+              value: 'value',    
+              icon: 'icon',      
+              unit: 'unit',      
+              growth: 'growth',  
+              label: 'label',   
+              color: 'color',   
+            }}
+          />
+        ))}
+      </div>
+      
       <ReusableTable
         data={INVEST_PROJECT_PAGE_TABLES}
         columns={INVEST_PROJECT_COLUMNS}
@@ -27,6 +48,8 @@ export default function InvestProjectsPage() {
         onRowClick={(project) => console.log("clicked", project)}
         enableFilter={true}
         enableSort={true}
+        enablePagination={true}
+        itemsPerPage={4}
       />
     </div>
   )
