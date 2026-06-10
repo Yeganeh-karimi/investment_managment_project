@@ -66,20 +66,22 @@ export function TablePagination({
     <div className={`px-6 py-4 border-t border-gray-50 ${className}`}>
       <Pagination>
         <PaginationContent>
+          {/* دکمه بعدی (سمت راست) */}
           <PaginationItem>
-            <PaginationPrevious
+            <PaginationNext
               href="#"
               text="قبلی"
-              className={currentPage === 1 ? "pointer-events-none opacity-50" : ""}
+              className={currentPage === totalPages ? "pointer-events-none opacity-50" : ""}
               onClick={(e) => {
                 e.preventDefault();
-                if (currentPage > 1) {
-                  onPageChange(currentPage - 1);
+                if (currentPage < totalPages) {
+                  onPageChange(currentPage + 1);
                 }
               }}
             />
           </PaginationItem>
 
+          {/* شماره صفحات */}
           {getPageNumbers().map((page, index) => (
             <PaginationItem key={index}>
               {page === 'ellipsis' ? (
@@ -101,15 +103,16 @@ export function TablePagination({
             </PaginationItem>
           ))}
 
+          {/* دکمه قبلی (سمت چپ) */}
           <PaginationItem>
-            <PaginationNext
+            <PaginationPrevious
               href="#"
               text="بعدی"
-              className={currentPage === totalPages ? "pointer-events-none opacity-50" : ""}
+              className={currentPage === 1 ? "pointer-events-none opacity-50" : ""}
               onClick={(e) => {
                 e.preventDefault();
-                if (currentPage < totalPages) {
-                  onPageChange(currentPage + 1);
+                if (currentPage > 1) {
+                  onPageChange(currentPage - 1);
                 }
               }}
             />
