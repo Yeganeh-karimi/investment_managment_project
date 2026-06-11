@@ -31,7 +31,6 @@ export default function InvestProjectsPage() {
             mapping={{
               title: 'title',   
               value: 'value',    
-              icon: 'icon',      
               unit: 'unit',      
               growth: 'growth',  
               label: 'label',   

@@ -21,6 +21,12 @@ export const SIDEBARE_ITEMS: Sidebar[] = [
     href: "/invest-project",
     title: "پروژه ها",
     icon: Folder,
+     subItems: [
+      {
+        title: "سرمایه گذاری در پروژه",
+        href: "/invest-project/investment-projects", 
+      },
+    ]
   },
   {
     id: "wallet-2",

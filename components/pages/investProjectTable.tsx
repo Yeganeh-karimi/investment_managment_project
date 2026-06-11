@@ -1,4 +1,3 @@
-// components/pages/investProjectTable.tsx
 import { Column } from "@/components/ui/ReusableTable"
 import ProjectStatus from "@/components/ui/statusBadge"
 import { Progress } from "@/components/ui/progress"

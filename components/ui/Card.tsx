@@ -1,4 +1,4 @@
-// components/ui/smart-card.tsx
+// components/ui/Card.tsx
 import { ReactNode } from 'react';
 import { LucideIcon } from 'lucide-react';
 
@@ -13,32 +13,19 @@ interface CardProps<T> {
     label?: keyof T;
     color?: keyof T;
   };
-  renderTitle?: (title: string) => ReactNode;
-  renderValue?: (value: T[keyof T], unit?: string) => ReactNode;
-  renderFooter?: (data: T) => ReactNode;
+  iconPosition?: 'header' | 'footer' | 'both' | 'none';
+  renderTitle?: (title: string, icon?: any) => ReactNode;
+  renderValue?: (value: unknown, unit?: string) => ReactNode;
+  renderFooter?: (data: T, icon?: any) => ReactNode;
   className?: string;
   onClick?: () => void;
 }
-
-function getValue<T, K extends keyof T>(
-  data: T, 
-  key: K | undefined
-): T[K] | undefined {
-  return key !== undefined ? data[key] : undefined;
-}
-
-function isLucideIcon(value: unknown): value is LucideIcon {
-  return value !== null && 
-         typeof value === 'object' && 
-         'displayName' in value && 
-         typeof (value as LucideIcon).displayName === 'string';
-}
-
 
 export default function Card<T>({ 
   data, 
   mapping, 
   onClick,
+  iconPosition = 'header',
   renderTitle,
   renderValue,
   renderFooter,
@@ -47,20 +34,16 @@ export default function Card<T>({
   
   const title = String(data[mapping.title]);
   const value = data[mapping.value];
-  const unit = getValue(data, mapping.unit) as string | undefined;
-  const growth = getValue(data, mapping.growth);
-  const label = getValue(data, mapping.label);
-  const color = getValue(data, mapping.color);
+  const unit = mapping.unit ? String(data[mapping.unit]) : undefined;
+  const growth = mapping.growth ? data[mapping.growth] : undefined;
+  const label = mapping.label ? String(data[mapping.label]) : undefined;
+  const color = mapping.color ? data[mapping.color] : undefined;
   
-  let IconComponent: LucideIcon | null = null;
-  if (mapping.icon) {
-    const maybeIcon = data[mapping.icon];
-    if (isLucideIcon(maybeIcon)) {
-      IconComponent = maybeIcon;
-    }
-  }
+  const IconComponent = mapping.icon ? data[mapping.icon] as any : null;
 
   const hasFooter = growth !== undefined || label !== undefined;
+  const showIconInHeader = iconPosition === 'header' || iconPosition === 'both';
+  const showIconInFooter = iconPosition === 'footer' || iconPosition === 'both';
 
   return (
     <div
@@ -70,11 +53,16 @@ export default function Card<T>({
       } ${className}`}
     >
       {renderTitle ? (
-        renderTitle(title)
+        renderTitle(title, IconComponent)
       ) : (
-        <p className="text-gray-500 text-sm font-bold uppercase tracking-wider">
-          {title}
-        </p>
+        <div className="flex items-center gap-2">
+          {showIconInHeader && IconComponent && (
+            <IconComponent className="w-5 h-5 text-gray-400" />
+          )}
+          <p className="text-gray-500 text-sm font-bold uppercase tracking-wider">
+            {title}
+          </p>
+        </div>
       )}
 
       {renderValue ? (
@@ -91,7 +79,7 @@ export default function Card<T>({
       )}
 
       {renderFooter ? (
-        renderFooter(data)
+        renderFooter(data, IconComponent)
       ) : (
         hasFooter && (
           <div className="flex items-center gap-1.5 mt-2">
@@ -101,12 +89,14 @@ export default function Card<T>({
                   ? 'text-primary bg-blue-50' 
                   : 'text-gray-500 bg-gray-100'
               }`}>
-                {IconComponent && <IconComponent className="w-3 h-3 ml-0.5" />}
+                {showIconInFooter && IconComponent && (
+                  <IconComponent className="w-3 h-3 ml-0.5" />
+                )}
                 <span>{String(growth)}</span>
               </div>
             )}
             {label !== undefined && (
-              <span className="text-gray-500 text-[12px]">{String(label)}</span>
+              <span className="text-gray-500 text-[12px]">{label}</span>
             )}
           </div>
         )
