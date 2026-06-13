@@ -6,9 +6,9 @@ import { usePathname } from "next/navigation";
 import Navigation from "./Navigation";
 import MobileMenu from "./MobileMenu";
 import { useMenu } from "@/lib/hooks/useMenu";
-import AllInclusiveIcon from "@/components/icons/AllInclusiveIcon";
-import CloseIcon from "@/components/icons/CloseIcon";
-import MenuIcon from "@/components/icons/MenuIcon";
+import { Infinity } from "lucide-react";
+import { X } from "lucide-react";
+import { Menu } from "lucide-react";
 
 export default function Header() {
   const pathname = usePathname();
@@ -25,7 +25,7 @@ export default function Header() {
 
         <Link href="/home-page" className="flex items-center gap-2">
           <div className="w-7 h-7 bg-primary rounded-md flex items-center justify-center text-white">
-            <AllInclusiveIcon/>
+            <Infinity />
           </div>
 
           <span className="text-base font-semibold">لگو</span>
@@ -51,7 +51,7 @@ export default function Header() {
           className="md:hidden p-2"
           aria-label="menu"
         >
-          {isOpenMenu ? <CloseIcon size={20} /> : <MenuIcon size={20} />}
+          {isOpenMenu ? <X size={20} /> : <Menu size={20} />}
         </button>
 
         <MobileMenu
