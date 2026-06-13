@@ -29,7 +29,6 @@ interface Props<
   rules?: RegisterOptions<T, Path<T>>;
   type?: HTMLInputElement["type"];
   nuSeparator?: boolean;
-  "data-cy"?: string;
 }
 
 function FormInputField<T extends FieldValues>({
@@ -45,7 +44,10 @@ function FormInputField<T extends FieldValues>({
   return (
     <div className="flex flex-col gap-1 w-full">
       {label && (
-        <label className="block text-xs font-medium text-tint-blue-500">
+        <label
+          htmlFor={name}
+          className="block text-xs font-medium text-tint-blue-500 text-[#6d608a]"
+        >
           {label}
         </label>
       )}
@@ -66,7 +68,7 @@ function FormInputField<T extends FieldValues>({
           return (
             <>
               <Input
-                data-cy={props["data-cy"]}
+                id={name}
                 {...props}
                 type={type}
                 inputMode={type === "number" ? "numeric" : undefined}

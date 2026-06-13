@@ -56,7 +56,11 @@ export function FormScrollableSelectField<
     <div className={cn("flex flex-col gap-2.5", className)}>
       {label && (
         <label
-          className={cn("text-xs font-bold text-text-sub mr-1", labelStyle)}
+          htmlFor={name}
+          className={cn(
+            "text-xs font-bold text-text-sub mr-1 text-[#6d608a]",
+            labelStyle,
+          )}
         >
           {label}
         </label>
