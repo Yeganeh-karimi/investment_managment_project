@@ -18,7 +18,7 @@ export default function TransactionFilterSection() {
     console.log(data);
 
   return (
-    <section className="bg-white rounded-3xl border border-border-color shadow-[0_8px_30px_rgb(0,0,0,0.04)] p-8 my-6">
+    <section className="bg-white rounded-3xl border border-gray-100 shadow-[0_8px_30px_rgb(0,0,0,0.04)] p-8 my-6">
       <form
         onSubmit={handleSubmit(onSubmit)}
         className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-end"
