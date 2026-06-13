@@ -1,6 +1,8 @@
+
 import type { Metadata } from 'next'
 import localFont from 'next/font/local'
 import './globals.css'
+
 
 
 const vazirFont = localFont({
@@ -52,11 +54,11 @@ const vazirFont = localFont({
       style: 'normal',
     },
   ],
-  
+
   display: 'swap',
-  
+
   variable: '--font-vazir',
-  
+
   fallback: [
     'Tahoma',
     'Segoe UI',
@@ -65,18 +67,21 @@ const vazirFont = localFont({
     'BlinkMacSystemFont',
     'sans-serif'
   ],
-  
+
   preload: true,
-  
- 
+
+
 })
 
 export const metadata: Metadata = {
-  title: 'سایت مدیریت سرمایه',
-  description: 'سیستم مدیریت سرمایه و سرمایه‌گذاری',
-  authors: [{ name: 'Yeganeh Karimi' }],
-  viewport: 'width=device-width, initial-scale=1',
-}
+  title: {
+    template: "%s | مدیریت سرمایه گذاری",
+    default: " مدیریت سرمایه گذاری",
+  },
+
+  description:
+    "این پلتفرم برای مدیریت سرمایه گذاری، تحلیل بازار و بررسی دارایی‌ها طراحی شده است.",
+};
 
 export default function RootLayout({
   children,
@@ -84,9 +89,9 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html 
-      lang="fa" 
-      dir="rtl" 
+    <html
+      lang="fa"
+      dir="rtl"
       className={`${vazirFont.variable} ${vazirFont.className}`}
     >
       <body>
