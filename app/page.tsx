@@ -10,14 +10,7 @@ import Logo from "@/components/ui/Logo"
 export default function Page() {
 
     return <div className="p-4">
-
-
-        <Hero />
-        <StatsSection />
-        <FeaturedProjects />
-        <AboutPlatformSection />
-        <PlatformStatsSection />
-        <InvestmentStepsSection />
+        landing page
 
     </div>
 }
