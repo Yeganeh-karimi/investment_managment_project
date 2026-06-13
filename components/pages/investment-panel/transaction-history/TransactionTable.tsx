@@ -95,6 +95,8 @@ export default function TransactionTable() {
       data={sampleData}
       emptyMessage="تراکنشی یافت نشد"
       columns={columns}
+      enableSort={false}
+      title=""
     />
   );
 }
