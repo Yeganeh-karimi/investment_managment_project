@@ -1,7 +1,10 @@
-import InstagramIcon from "@/components/icons/InstagramIcon";
-import LinkedInIcon from "@/components/icons/LinkedInIcon";
-import TelegramIcon from "@/components/icons/TelegramIcon";
-import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
+
+import {
+  FaInstagram,
+  FaLinkedin,
+  FaTelegram,
+  FaWhatsapp,
+} from "react-icons/fa";
 
 export type FooterLink = {
   id: string;
@@ -72,24 +75,24 @@ export const socialLinks: SocialLink[] = [
     id: "telegram",
     label: "تلگرام",
     href: "https://t.me/your_channel",
-    Icon: TelegramIcon,
+    Icon: FaTelegram,
   },
   {
     id: "instagram",
     label: "اینستاگرام",
     href: "https://instagram.com/your_username",
-    Icon: InstagramIcon,
+    Icon: FaInstagram ,
   },
   {
     id: "linkedin",
     label: "لینکدین",
     href: "https://linkedin.com/company/your_company",
-    Icon: LinkedInIcon,
+    Icon: FaLinkedin,
   },
   {
     id: "whatsapp",
     label: "واتس‌اپ",
     href: "https://wa.me/989120000000",
-    Icon: WhatsAppIcon,
+    Icon: FaWhatsapp,
   },
 ];

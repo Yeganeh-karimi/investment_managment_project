@@ -9,7 +9,7 @@ export const navLinks:NavLink[] = [
   {
     id:'haomePage',
     label: "صفحه اصلی",
-    href: "/home-page",
+    href: "/",
 
   },
   {
