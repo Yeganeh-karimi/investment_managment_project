@@ -2,9 +2,9 @@ import FormDatePickerField from "@/components/ui/FormDatePickerField";
 import { FormInputField } from "@/components/ui/FormInputField";
 import { IdCard } from "lucide-react";
 import { SubmitHandler, useForm } from "react-hook-form";
+import CompleteInformationCustomTitle from "../../../ui/CompleteInformationCustomTitle";
+import CompleteInformationFooter from "../../../ui/CompleteInformationFooter";
 import AuthenticationStatus from "./AuthenticationStatus";
-import CompleteInformationCustomTitle from "./CompleteInformationCustomTitle";
-import CompleteInformationFooter from "./CompleteInformationFooter";
 import ContactInformation from "./ContactInformation";
 
 interface SubmitType {

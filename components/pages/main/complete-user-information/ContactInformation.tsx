@@ -1,6 +1,6 @@
 import { UserRoundSearch } from "lucide-react";
-import CompleteInformationCustomTitle from "./CompleteInformationCustomTitle";
-import { VerifiedContactFields } from "./VerifiedContactFields";
+import CompleteInformationCustomTitle from "../../../ui/CompleteInformationCustomTitle";
+import { VerifiedContactFields } from "../../../ui/VerifiedContactFields";
 
 export default function ContactInformation() {
   return (
