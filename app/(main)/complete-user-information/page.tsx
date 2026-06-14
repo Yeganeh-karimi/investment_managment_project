@@ -5,7 +5,7 @@ import { Metadata } from "next";
 export const metadata: Metadata = {
   title: "تکمیل اطلاعات کاربر",
 };
-export default function CompleteUserInformation() {
+export default function Page() {
   return (
     <Container className="max-w-[55%]">
       <CompleteUserInformationHeader />
