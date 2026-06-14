@@ -1,5 +1,5 @@
 import { StatCardProps } from "@/lib/types/stat";
-import { LucideIcon } from "lucide-react";
+
 
 export default function StatCard({
   title,
