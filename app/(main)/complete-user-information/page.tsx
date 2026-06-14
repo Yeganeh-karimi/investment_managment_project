@@ -7,7 +7,7 @@ export const metadata: Metadata = {
 };
 export default function Page() {
   return (
-    <Container className="max-w-[55%]">
+    <Container className="max-w-[70%] 2xl:max-w-[60%]">
       <CompleteUserInformationHeader />
       <CompleteUserInformationContainerForm />
     </Container>
