@@ -53,14 +53,14 @@ export default function TransactionFilterSection() {
         <div className="flex gap-3 h-12">
           <button
             type="submit"
-            className="flex-1 bg-primary text-white rounded-2xl font-bold text-sm hover:bg-primary-dark transition-all shadow-md shadow-primary/10 active:scale-95"
+            className="flex-1 bg-primary text-white rounded-xl font-bold text-sm hover:bg-primary-dark transition-all shadow-md shadow-primary/10 active:scale-95"
           >
             اعمال فیلتر
           </button>
           <button
             onClick={() => reset()}
             type="submit"
-            className="w-12 flex items-center justify-center rounded-2xl border-2 border-gray-50 text-text-sub hover:bg-white hover:border-primary hover:text-primary transition-all cursor-pointer"
+            className="w-12 flex items-center justify-center rounded-xl border-2 border-gray-50 text-text-sub hover:bg-white hover:border-primary hover:text-primary transition-all cursor-pointer"
             title="بازنشانی"
           >
             <RotateCcw />

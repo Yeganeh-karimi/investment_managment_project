@@ -1,7 +1,7 @@
 "use client"
 import { ReusableTable } from "@/components/ui/ReusableTable"
 import { INVEST_PROJECT_PAGE_TABLES } from "@/lib/constants/InvestProjectPageTable"
-import { INVEST_PROJECT_COLUMNS } from "@/components/pages/investProjectTable"
+import { INVEST_PROJECT_COLUMNS } from "@/components/pages/investment-panel/invest-project/investProjectTable"
 import PanelContentHeader from "@/components/ui/PanelContentHeader"
 import { Button } from "@/components/ui/button"
 import { Plus } from "lucide-react"

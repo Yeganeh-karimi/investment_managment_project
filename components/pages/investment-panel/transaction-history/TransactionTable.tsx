@@ -61,7 +61,7 @@ export default function TransactionTable() {
     {
       header: "کد پیگیری",
       accessor: (row) => (
-        <span className="py-2 px-3 bg-gray-50/50   text-xs font-bold uppercase tracking-wide">
+        <span className="py-2 px-3 bg-gray-50/50 text-xs font-bold uppercase tracking-wide">
           {row.trackingCode}
         </span>
       ),
@@ -83,7 +83,7 @@ export default function TransactionTable() {
     {
       header: "اقدام",
       accessor: () => (
-        <button className="text-text-sub hover:text-primary p-2 hover:bg-primary-light rounded-xl transition-all cursor-pointer">
+        <button className="text-text-sub hover:text-gray-50 p-2 hover:bg-primary-light rounded-xl transition-all cursor-pointer">
           <Eye />
         </button>
       ),
