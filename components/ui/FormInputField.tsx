@@ -61,8 +61,8 @@ function FormInputField<T extends FieldValues>({
               ? ""
               : type === "number" && nuSeparator
                 ? toPersianDigits(
-                    String(field.value).replace(/\B(?=(\d{3})+(?!\d))/g, ","),
-                  )
+                  String(field.value).replace(/\B(?=(\d{3})+(?!\d))/g, ","),
+                )
                 : String(field.value);
 
           return (
@@ -84,7 +84,7 @@ function FormInputField<T extends FieldValues>({
                   field.onChange(!isNaN(num) ? num : undefined);
                 }}
                 className={cn(
-                  "w-full h-12 pl-10 pr-4 rounded-2xl border-2 border-gray-50 bg-gray-50 text-sm font-medium text-text-main focus:border-primary focus:bg-white focus:ring-0 outline-none transition-all hover:border-gray-200 placeholder:text-text-sub/40",
+                  "w-full h-12 pl-10 pr-4 rounded-2xl borde border-gray-50 bg-gray-50 text-sm font-medium text-text-main focus:border-primary focus:bg-white focus:ring-0 outline-none transition-all hover:border-gray-300 placeholder:text-text-sub/40",
                   fieldState.error && "border border-destructive text-black",
                   className,
                 )}
