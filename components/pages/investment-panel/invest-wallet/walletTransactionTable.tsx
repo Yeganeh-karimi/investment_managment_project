@@ -29,7 +29,7 @@ export default function WalletTransactionTable() {
         ]}
         title="لیست تراکنش ها"
         enableFilter={false}  
-        enableSort={false}   
+        enableSort 
         enablePagination={true}
         itemsPerPage={2}
       />

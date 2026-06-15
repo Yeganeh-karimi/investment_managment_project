@@ -59,8 +59,8 @@ export default function ProfitReportTable() {
     <ReusableTable
       data={fakeData}
       columns={columns}
-      title=""
-      enableSort={false}
+      title="لیست موارد"
+      enableSort
     />
   );
 }
