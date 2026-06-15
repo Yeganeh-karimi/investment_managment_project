@@ -101,8 +101,10 @@ function FormDatePickerField<T extends FieldValues>({
                 render={(val: string, openCalendar: () => void) => (
                   <label
                     htmlFor={name}
-                    className="flex items-center border-transparent  bg-[#f9fafb] pl-1 rounded-lg "
-                  >
+                    className={cn(
+                      "flex items-center rounded-2xl border border-gray-100 bg-gray-50 pl-1 transition-all hover:border-gray-300 focus-within:border-primary",
+                      fieldState?.error && "border-destructive"
+                    )}>
                     <Input
                       value={val}
                       onFocus={openCalendar}

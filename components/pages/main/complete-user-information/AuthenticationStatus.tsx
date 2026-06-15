@@ -14,7 +14,7 @@ const AuthenticationStatus: React.FC = () => {
         icon={<FingerprintPattern aria-hidden="true" />}
       />
 
-      <AuthenticationStatusSwitch status="pending" />
+      <AuthenticationStatusSwitch status="failed" />
     </section>
   );
 };
