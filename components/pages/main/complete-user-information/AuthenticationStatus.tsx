@@ -1,8 +1,6 @@
 import { FingerprintPattern, TriangleAlert } from "lucide-react";
-import React from "react";
 import CompleteInformationCustomTitle from "./CompleteInformationCustomTitle";
-
-const AuthenticationStatus: React.FC = () => {
+export default function AuthenticationStatus() {
   return (
     <section aria-labelledby="auth-status-heading">
       <h2 id="auth-status-heading" className="sr-only">
@@ -47,6 +45,4 @@ const AuthenticationStatus: React.FC = () => {
       </div>
     </section>
   );
-};
-
-export default AuthenticationStatus;
+}

@@ -1,3 +1,45 @@
+import {
+  CompleteInformationFormValues,
+  completeInformationResolver,
+} from "@/lib/validation/complete-information.validation";
+import { FormProvider, SubmitHandler, useForm } from "react-hook-form";
+import AuthenticationStatus from "./AuthenticationStatus";
+import BasicCompanyInformation from "./BasicCompanyInformation";
+import CompanyEmailAddress from "./CompanyEmailAddress";
+import CompanyPrivacy from "./CompanyPrivacy";
+import CompleteInformationFooter from "./CompleteInformationFooter";
+import ContactInformation from "./ContactInformation";
+import LegalEntityType from "./LegalEntityType";
+import RegisterComponyInformation from "./RegisterComponyInformation";
+
 export default function LegalPersonForm() {
-  return <form>legal Person Form </form>;
+  const methods = useForm<CompleteInformationFormValues>({
+    resolver: completeInformationResolver,
+    mode: "onTouched",
+  });
+
+  const onSubmit: SubmitHandler<CompleteInformationFormValues> = (data) =>
+    console.log(data);
+
+  return (
+    <FormProvider {...methods}>
+      <form
+        id="legal-person-form"
+        onSubmit={methods.handleSubmit(onSubmit)}
+        className="flex flex-col gap-1.5"
+      >
+        <LegalEntityType />
+        <BasicCompanyInformation />
+        <RegisterComponyInformation />
+        <CompanyEmailAddress />
+        <CompanyPrivacy />
+        <ContactInformation />
+        <AuthenticationStatus />
+        <CompleteInformationFooter
+          formId="legal-person-form"
+          isSubmitting={methods.formState.isSubmitting}
+        />
+      </form>
+    </FormProvider>
+  );
 }
