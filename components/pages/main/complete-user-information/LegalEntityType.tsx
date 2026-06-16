@@ -1,7 +1,7 @@
+import CompleteInformationCustomTitle from "@/components/ui/CompleteInformationCustomTitle";
 import { COMPLETE_INFORMATION_CUSTOM_TITLE } from "@/lib/constants/complete-user-information";
 import { Scale } from "lucide-react";
 import { useFormContext } from "react-hook-form";
-import CompleteInformationCustomTitle from "./CompleteInformationCustomTitle";
 
 export default function LegalEntityType() {
   const { register } = useFormContext();

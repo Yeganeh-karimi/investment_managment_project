@@ -1,6 +1,6 @@
+import CompleteInformationCustomTitle from "@/components/ui/CompleteInformationCustomTitle";
 import { EyeOff, Globe } from "lucide-react";
 import { useFormContext } from "react-hook-form";
-import CompleteInformationCustomTitle from "./CompleteInformationCustomTitle";
 
 const PRIVACY_OPTIONS = [
   {

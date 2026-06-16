@@ -1,3 +1,4 @@
+import CompleteInformationFooter from "@/components/ui/CompleteInformationFooter";
 import {
   CompleteInformationFormValues,
   completeInformationResolver,
@@ -7,7 +8,6 @@ import AuthenticationStatus from "./AuthenticationStatus";
 import BasicCompanyInformation from "./BasicCompanyInformation";
 import CompanyEmailAddress from "./CompanyEmailAddress";
 import CompanyPrivacy from "./CompanyPrivacy";
-import CompleteInformationFooter from "./CompleteInformationFooter";
 import ContactInformation from "./ContactInformation";
 import LegalEntityType from "./LegalEntityType";
 import RegisterComponyInformation from "./RegisterComponyInformation";

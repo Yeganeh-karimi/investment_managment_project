@@ -1,6 +1,6 @@
+import CompleteInformationCustomTitle from "@/components/ui/CompleteInformationCustomTitle";
 import FormInputContext from "@/components/ui/FormInputContext";
 import { AtSign } from "lucide-react";
-import CompleteInformationCustomTitle from "./CompleteInformationCustomTitle";
 import FormSelectContext from "./FormSelectContext";
 export default function CompanyEmailAddress() {
   return (

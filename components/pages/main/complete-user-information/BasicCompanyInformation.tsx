@@ -1,6 +1,6 @@
+import CompleteInformationCustomTitle from "@/components/ui/CompleteInformationCustomTitle";
 import FormInputContext from "@/components/ui/FormInputContext";
 import { Building } from "lucide-react";
-import CompleteInformationCustomTitle from "./CompleteInformationCustomTitle";
 
 export default function BasicCompanyInformation() {
   return (
