@@ -59,15 +59,15 @@ export default function InvestmentProjectCard() {
           <div className="flex justify-between items-center gap-4">
             <div className="flex-1">
               <span className="text-text-secondary text-xs font-medium block">بازدهی سالانه (ROI)</span>
-              <span className="text-xl font-bold text-text-main font-mono">{projectData.roi}%</span>
+              <span className="text-xl font-bold text-text-main">{projectData.roi}%</span>
             </div>
             <div className="flex-1">
               <span className="text-text-secondary text-xs font-medium block">مدت زمان</span>
               <span className="text-xl font-bold text-text-main">{projectData.duration} ماه</span>
             </div>
             <div className="flex-[2]">
-              <span className="text-text-secondary text-xs font-medium block">ظرفیت باقی‌مانده</span>
-              <span className="text-base font-bold text-text-main font-mono">
+              <span className="text-text-main text-xs font-medium block">ظرفیت باقی‌مانده</span>
+              <span className="text-base font-bold text-text-main">
                 {projectData.remainingCapacity.toLocaleString()} <span className="text-xs font-normal text-text-secondary">تومان</span>
               </span>
             </div>
