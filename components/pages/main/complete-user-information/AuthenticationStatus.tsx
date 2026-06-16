@@ -1,9 +1,7 @@
+import CompleteInformationCustomTitle from "@/components/ui/CompleteInformationCustomTitle";
 import { FingerprintPattern } from "lucide-react";
-import React from "react";
-import CompleteInformationCustomTitle from "../../../ui/CompleteInformationCustomTitle";
 import AuthenticationStatusSwitch from "./AuthenticationStatusSwitch";
-
-const AuthenticationStatus: React.FC = () => {
+export default function AuthenticationStatus() {
   return (
     <section aria-labelledby="auth-status-heading">
       <h2 id="auth-status-heading" className="sr-only">
@@ -17,6 +15,4 @@ const AuthenticationStatus: React.FC = () => {
       <AuthenticationStatusSwitch status="failed" />
     </section>
   );
-};
-
-export default AuthenticationStatus;
+}

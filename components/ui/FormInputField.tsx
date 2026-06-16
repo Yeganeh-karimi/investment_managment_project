@@ -46,23 +46,26 @@ function FormInputField<T extends FieldValues>({
       {label && (
         <label
           htmlFor={name}
-          className="block text-xs font-medium text-tint-blue-500 text-[#6d608a]"
+          className="block text-xs font-medium text-gray-600"
         >
           {label}
         </label>
       )}
+
       <Controller
         control={control}
         name={name}
         rules={rules}
         render={({ field, fieldState }) => {
+          const hasError = !!fieldState.error;
+
           const displayValue =
             field.value === undefined || field.value === null
               ? ""
               : type === "number" && nuSeparator
                 ? toPersianDigits(
-                  String(field.value).replace(/\B(?=(\d{3})+(?!\d))/g, ","),
-                )
+                    String(field.value).replace(/\B(?=(\d{3})+(?!\d))/g, ","),
+                  )
                 : String(field.value);
 
           return (
@@ -84,14 +87,17 @@ function FormInputField<T extends FieldValues>({
                   field.onChange(!isNaN(num) ? num : undefined);
                 }}
                 className={cn(
-                  "w-full h-12 pl-10 pr-4 rounded-2xl borde border-gray-50 bg-gray-50 text-sm font-medium text-text-main focus:border-primary focus:bg-white focus:ring-0 outline-none transition-all hover:border-gray-300 placeholder:text-text-sub/40",
-                  fieldState.error && "border border-destructive text-black",
+                  "w-full h-12 px-4 rounded-2xl border-2 bg-gray-50 text-sm font-medium outline-none transition-all",
+                  hasError
+                    ? "border-red-500 text-red-900 placeholder:text-red-300 focus:border-red-500 focus:ring-0 bg-red-50"
+                    : "border-gray-100 text-gray-900 focus:border-primary focus:bg-white hover:border-gray-200",
                   className,
                 )}
               />
-              {fieldState.error && (
-                <p className="text-destructive text-[0.625rem] font-medium mt-0.5">
-                  {fieldState.error.message}
+
+              {hasError && (
+                <p className="text-red-500 text-[11px] font-medium mt-1">
+                  {fieldState.error?.message}
                 </p>
               )}
             </>

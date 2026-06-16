@@ -1,5 +1,9 @@
 import FormDatePickerField from "@/components/ui/FormDatePickerField";
 import { FormInputField } from "@/components/ui/FormInputField";
+import {
+  RealPersonFormValues,
+  realPersonResolver,
+} from "@/lib/validation/real-person.validation";
 import { IdCard } from "lucide-react";
 import { SubmitHandler, useForm } from "react-hook-form";
 import CompleteInformationCustomTitle from "../../../ui/CompleteInformationCustomTitle";
@@ -7,16 +11,20 @@ import CompleteInformationFooter from "../../../ui/CompleteInformationFooter";
 import AuthenticationStatus from "./AuthenticationStatus";
 import ContactInformation from "./ContactInformation";
 
-interface SubmitType {
-  firstName: string;
-  lastName: string;
-  nationalityCode: string;
-  dateOfBirth: string;
-}
-
 export default function RealPersonForm() {
-  const { control, handleSubmit, formState, reset } = useForm<SubmitType>();
-  const onSubmit: SubmitHandler<SubmitType> = (data) => {
+  const { control, handleSubmit, formState, reset } =
+    useForm<RealPersonFormValues>({
+      resolver: realPersonResolver,
+      mode: "onTouched",
+      defaultValues: {
+        firstName: "",
+        lastName: "",
+        nationalityCode: "",
+        dateOfBirth: "",
+      },
+    });
+
+  const onSubmit: SubmitHandler<RealPersonFormValues> = (data) => {
     console.log(data);
     reset();
   };
@@ -54,6 +62,7 @@ export default function RealPersonForm() {
 
       <ContactInformation />
       <AuthenticationStatus />
+
       <CompleteInformationFooter
         formId="real-person-form"
         isSubmitting={formState.isSubmitting}

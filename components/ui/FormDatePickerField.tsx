@@ -69,15 +69,9 @@ function FormDatePickerField<T extends FieldValues>({
   label,
 }: CustomDatePickerProps<T>) {
   return (
-    <div className="w-full grow flex flex-col gap-1">
+    <div className="w-full flex flex-col gap-1">
       {label && (
-        <label
-          className={cn(
-            "block text-xs font-medium text-tint-blue-500 text-[#6d608a]",
-          )}
-        >
-          {label}
-        </label>
+        <label className="text-xs font-medium text-gray-600">{label}</label>
       )}
 
       <Controller
@@ -85,14 +79,16 @@ function FormDatePickerField<T extends FieldValues>({
         control={control}
         rules={rules}
         render={({ field, fieldState }) => {
+          const hasError = !!fieldState.error;
           const pickerValue = toDate(field.value) || null;
+
           return (
             <>
               <DatePicker
                 value={pickerValue}
                 onChange={(val: unknown) => {
                   const d = toDate(val);
-                  if (d === null) return field.onChange(null);
+                  if (!d) return field.onChange(null);
                   field.onChange(toISOStringWithoutTimeZone(d));
                 }}
                 calendar={persian}
@@ -102,9 +98,12 @@ function FormDatePickerField<T extends FieldValues>({
                   <label
                     htmlFor={name}
                     className={cn(
-                      "flex items-center rounded-2xl border border-gray-100 bg-gray-50 pl-1 transition-all hover:border-gray-300 focus-within:border-primary",
-                      fieldState?.error && "border-destructive"
-                    )}>
+                      "flex items-center rounded-2xl border-2 bg-gray-50 transition-all overflow-hidden",
+                      hasError
+                        ? "border-red-500 bg-red-50"
+                        : "border-gray-100 focus-within:border-primary hover:border-gray-200",
+                    )}
+                  >
                     <Input
                       value={val}
                       onFocus={openCalendar}
@@ -112,18 +111,25 @@ function FormDatePickerField<T extends FieldValues>({
                       id={name}
                       placeholder={placeholder}
                       className={cn(
-                        "py-5.5  focus-visible:ring-0 border-none",
-                        fieldState?.error && "border-destructive",
-                        "w-full ",
+                        "w-full border-none bg-transparent focus-visible:ring-0 px-4 py-5.5 text-sm ",
+                        hasError && "text-red-900 placeholder:text-red-300",
                       )}
                     />
-                    <Calendar />
+                    <div
+                      className={cn(
+                        "px-3 text-gray-500",
+                        hasError && "text-red-500",
+                      )}
+                    >
+                      <Calendar size={18} />
+                    </div>
                   </label>
                 )}
               />
-              {fieldState?.error && (
-                <p className="text-destructive text-[0.625rem] font-medium mt-0.5">
-                  {fieldState.error.message}
+
+              {hasError && (
+                <p className="text-red-500 text-[11px] font-medium mt-1">
+                  {fieldState.error?.message}
                 </p>
               )}
             </>
