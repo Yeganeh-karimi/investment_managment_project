@@ -38,7 +38,7 @@ export default function ContactForm() {
       </h2>
 
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
-        {/* نام */}
+
         <div>
           <Input
             {...register("fullname", {
@@ -54,7 +54,6 @@ export default function ContactForm() {
           )}
         </div>
 
-        {/* ایمیل */}
         <div>
           <Input
             {...register("email", {
@@ -73,7 +72,6 @@ export default function ContactForm() {
           )}
         </div>
 
-        {/* تلفن */}
         <div>
           <Input
             {...register("phone", {
@@ -89,14 +87,13 @@ export default function ContactForm() {
           )}
         </div>
 
-        {/* موضوع */}
         <select
           {...register("subject", {
             required: "انتخاب موضوع الزامی است",
           })}
-          className="w-full h-9 rounded-lg border border-border bg-surface px-2.5 text-sm text-text-main focus:outline-none focus:border-primary"
+          className="w-full rounded-xl border-2 border-gray-100  bg-gray-50 px-4 py-3 text-sm outline-none transition-all focus:ring-0"
         >
-          <option value="">انتخاب موضوع</option>
+          <option value="" >انتخاب موضوع</option>
           {CONTACT_SUBJECTS.map((item) => (
             <option key={item} value={item}>
               {item}
@@ -104,7 +101,6 @@ export default function ContactForm() {
           ))}
         </select>
 
-        {/* پیام */}
         <textarea
           {...register("message", {
             required: "پیام الزامی است",
@@ -112,7 +108,7 @@ export default function ContactForm() {
           })}
           rows={5}
           placeholder="متن پیام"
-          className="w-full rounded-lg border border-border bg-surface px-2.5 py-2 text-sm text-text-main focus:outline-none focus:border-primary"
+          className="w-full rounded-xl border-2 border-gray-100 bg-gray-50 px-4 py-3 text-sm text-gray-900 outline-none transition-all hover:border-gray-200 focus:border-primary focus:bg-white focus:ring-0"
         />
 
         {errors.message && (
@@ -121,7 +117,6 @@ export default function ContactForm() {
           </p>
         )}
 
-        {/* دکمه */}
         <button
           disabled={loading}
           className="w-full bg-primary text-white py-3 rounded-lg font-bold hover:bg-primary-dark transition disabled:opacity-60"
