@@ -1,5 +1,5 @@
 import React from "react";
-import { VerifiedField } from "./VerifiedField";
+import { VerifiedField } from "../pages/main/complete-user-information/VerifiedField";
 
 interface ContactField {
   label: string;

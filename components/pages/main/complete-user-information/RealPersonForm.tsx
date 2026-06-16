@@ -6,9 +6,9 @@ import {
 } from "@/lib/validation/real-person.validation";
 import { IdCard } from "lucide-react";
 import { SubmitHandler, useForm } from "react-hook-form";
+import CompleteInformationCustomTitle from "../../../ui/CompleteInformationCustomTitle";
+import CompleteInformationFooter from "../../../ui/CompleteInformationFooter";
 import AuthenticationStatus from "./AuthenticationStatus";
-import CompleteInformationCustomTitle from "./CompleteInformationCustomTitle";
-import CompleteInformationFooter from "./CompleteInformationFooter";
 import ContactInformation from "./ContactInformation";
 
 export default function RealPersonForm() {
