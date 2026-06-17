@@ -99,7 +99,7 @@ export function FormScrollableSelectField<
                       "appearance-none cursor-pointer transition-all",
                       "hover:border-gray-200",
                       "flex items-center justify-between flex-row-reverse",
-                      fieldState.error?.message && "border-destructive",
+                      fieldState.error?.message && "border-red-500 ",
                       selectStyle,
                     )}
                     id={String(name)}
@@ -135,7 +135,7 @@ export function FormScrollableSelectField<
                 </Select>
               </div>
               {fieldState?.error && (
-                <p className="text-destructive text-[0.625rem] font-medium mt-0.5">
+                <p className="text-red-500  text-[0.625rem] font-medium mt-0.5">
                   {fieldState.error.message}
                 </p>
               )}

@@ -1,7 +1,7 @@
 "use client"
 import PanelContentHeader from "@/components/ui/PanelContentHeader";
 import InvestWalletCards from "@/components/pages/investment-panel/invest-wallet/investWalletCard";
-import RequestManagement from "@/components/pages/investment-panel/invest-wallet/Request management";
+import RequestManagement from "@/components/pages/investment-panel/invest-wallet/Request-management";
 import WalletTransactionTable from "@/components/pages/investment-panel/invest-wallet/walletTransactionTable";
 
 export default function InvestWalletPage() {
