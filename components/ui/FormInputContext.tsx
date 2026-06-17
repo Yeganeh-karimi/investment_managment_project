@@ -40,11 +40,9 @@ export default function FormInputContext({
         {...register(name)}
         {...props}
         className={cn(
-          "w-full rounded-xl border-2 bg-gray-50 px-4 py-3 text-sm outline-none transition-all focus:ring-0",
-          hasError
-            ? "border-red-500 bg-red-50 text-red-900 placeholder:text-red-300 focus:border-red-500"
-            : "border-gray-100 text-gray-900 focus:border-primary focus:bg-white hover:border-gray-200",
-          inputStyle,
+          hasError &&
+          "border-red-500 bg-red-50 text-red-900 placeholder:text-red-300 focus:border-red-500",
+          inputStyle
         )}
       />
 

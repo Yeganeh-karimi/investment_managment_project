@@ -51,5 +51,5 @@ export default function InvestProjectsPage() {
         itemsPerPage={4}
       />
     </div>
-  )
+  );
 }

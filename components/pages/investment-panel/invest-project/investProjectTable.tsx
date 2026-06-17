@@ -2,10 +2,10 @@ import { Column } from "@/components/ui/ReusableTable"
 import ProjectStatus from "@/components/ui/statusBadge"
 import { Progress } from "@/components/ui/progress"
 import { INVEST_PROJECT_PAGE_TABLES } from "@/lib/constants/InvestProjectPageTable"
+import Link from "next/link"
 
 type InvestProject = typeof INVEST_PROJECT_PAGE_TABLES[number]
 
-// تابع کمکی برای رنگ بازدهی
 const getReturnColor = (returnRate: string) => {
   if (returnRate.startsWith("+")) return "text-green-600"
   if (returnRate.startsWith("-")) return "text-red-600"
@@ -17,7 +17,8 @@ export const INVEST_PROJECT_COLUMNS: Column<InvestProject>[] = [
     header: "نام پروژه", 
     accessor: "name",
     filterable: true,
-    filterType: "text"
+    filterType: "text",
+    cellClassName: "py-4"
   },
   { 
     header: "وضعیت", 
@@ -64,12 +65,12 @@ export const INVEST_PROJECT_COLUMNS: Column<InvestProject>[] = [
   { 
     header: "عملیات", 
     accessor: (row) => (
-      <button 
-        onClick={() => console.log("view details", row.id)}
-        className="text-primary hover:underline text-sm"
+      <Link 
+        href={`/invest-project/investment-projects/`} 
+        className="text-primary hover:underline text-sm transition-colors hover:text-primary/80"
       >
         مشاهده جزئیات
-      </button>
+      </Link>
     ),
   }
 ]
