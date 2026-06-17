@@ -22,7 +22,7 @@ export const SIDEBARE_ITEMS: Sidebar[] = [
     title: "پروژه ها",
     icon: Folder,
      subItems: [
-      {
+      { id: "investment-projects",
         title: "سرمایه گذاری در پروژه",
         href: "/invest-project/investment-projects", 
       },
@@ -40,11 +40,11 @@ export const SIDEBARE_ITEMS: Sidebar[] = [
     title: "گزارش ها",
     icon: BarChart2,
     subItems: [
-      {
+      { id: "profit-loss",
         title: "سود و زیان",
         href: "/invest-reports/profit-loss", 
       },
-      {
+      { id: "transactions",
         title: "تراکنش‌ها",
         href: "/invest-reports/transactions", 
       }

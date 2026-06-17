@@ -1,6 +1,7 @@
 export interface SubItem {
   title: string;
   href: string;
+  id: string
 }
 
 export type Sidebar = {
