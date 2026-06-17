@@ -1,3 +1,3 @@
 export default function Page(){
-    return <h1>this is transaction page</h1>
+    return <h1>this is support page</h1>
 }
