@@ -1,6 +1,6 @@
-// ProfitCalculationCard.tsx
 import { Button } from "@/components/ui/button";
 import Card from "@/components/ui/Card";
+import { toPersianNumber } from "@/lib/utils/Numberformat";
 
 export function ProfitCalculationCard() {
   const profitData = {
@@ -12,9 +12,9 @@ export function ProfitCalculationCard() {
   };
   
   const detailItems = [
-    { label: 'مبلغ اصل سرمایه', value: profitData.capital.toLocaleString(), isProfit: false },
-    { label: 'نرخ سود سالانه', value: profitData.rate, isProfit: false },
-    { label: 'سود تخمینی (۱۲ ماه)', value: profitData.estimatedProfit, isProfit: true }
+    { label: 'مبلغ اصل سرمایه', value: toPersianNumber(profitData.capital), isProfit: false },
+    { label: 'نرخ سود سالانه', value: toPersianNumber(parseInt(profitData.rate)) + '%', isProfit: false },
+    { label: 'سود تخمینی (۱۲ ماه)', value: '+ ' + toPersianNumber(parseInt(profitData.estimatedProfit.replace(/[^0-9]/g, ''))), isProfit: true }
   ];
 
   return (
@@ -50,7 +50,7 @@ export function ProfitCalculationCard() {
                 مجموع دریافتی تخمینی
               </span>
               <span className="text-2xl font-black text-text-main mt-1">
-                {profitData.total.toLocaleString()}
+                {toPersianNumber(profitData.total)}
               </span>
               <span className="text-primary text-xs mt-1">تومان</span>
             </div>

@@ -4,6 +4,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { Slider } from "@/components/ui/slider";
 import Card from "@/components/ui/Card";
+import { toPersianNumber } from "@/lib/utils/Numberformat";
 
 export function InvestmentProjectAmount() {
   const investmentData = {
@@ -35,7 +36,7 @@ export function InvestmentProjectAmount() {
           <div className="flex items-center gap-1.5 text-primary text-sm bg-gray-50 px-3 py-1.5 rounded-lg border border-gray-100">
             <span>موجودی: </span>
             <span className="text-text-main font-bold">
-              {investmentData.balance.toLocaleString()}
+              {toPersianNumber(investmentData.balance)}
             </span>
             <span>تومان</span>
           </div>
@@ -48,7 +49,7 @@ export function InvestmentProjectAmount() {
           </Label>
           <div className="relative flex items-center">
             <Input
-              className="block w-full rounded-xl py-6 pr-4 pl-16 text-right text-2xl font-bold shadow-sm ring-0 placeholder:text-gray-300 focus:ring-2 focus:ring-inset focus:ring-primary focus:border-primary border-gray-200 focus:border-primary sm:leading-6 outline-none transition-all"
+              className="block w-full rounded-xl py-6 pr-4 pl-16 text-right text-2xl font-bold shadow-sm ring-0 placeholder:text-gray-300 focus:ring-2 focus:ring-inset focus:ring-primary  border-gray-200 focus:border-primary sm:leading-6 outline-none transition-all"
               placeholder="0"
               type="number"
               defaultValue={value as number}
@@ -58,8 +59,8 @@ export function InvestmentProjectAmount() {
             </div>
           </div>
           <div className="mt-2 flex justify-between items-center text-[11px] text-text-secondary">
-            <span>Min: 1,000,000</span>
-            <span>Max: 50,000,000</span>
+            <span>Min: {toPersianNumber(investmentData.minAmount)}</span>
+            <span>Max: {toPersianNumber(investmentData.maxAmount)}</span>
           </div>
         </div>
       )}
