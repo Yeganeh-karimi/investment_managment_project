@@ -93,9 +93,9 @@ export function FormScrollableSelectField<
                 >
                   <SelectTrigger
                     className={cn(
-                      "w-full py-5   rounded-md border-2 border-gray-50 bg-gray-50",
+                      "w-full py-5 rounded-md border-2 border-gray-50 bg-gray-50",
                       "text-sm font-medium text-text-main",
-                      "focus:bg-white focus:ring-0 outline-none",
+                      "focus:bg-white outline-none",
                       "appearance-none cursor-pointer transition-all",
                       "hover:border-gray-200",
                       "flex items-center justify-between flex-row-reverse",

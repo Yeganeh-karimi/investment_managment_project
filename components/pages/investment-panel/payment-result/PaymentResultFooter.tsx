@@ -13,6 +13,8 @@ export function PaymentResultFooter() {
           چاپ رسید
         </span>
       </button>
+
     </footer>
+    
   );
 }
