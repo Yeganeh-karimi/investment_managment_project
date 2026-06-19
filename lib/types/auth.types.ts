@@ -1,5 +1,9 @@
-export interface LoginFormValues {
+export type LoginFormValues = {
   username: string;
   password: string;
-  rememberMe?: boolean;
-}
+  rememberMe: boolean;
+};
+
+export type OtpFormValues = {
+  otp: string;
+};
