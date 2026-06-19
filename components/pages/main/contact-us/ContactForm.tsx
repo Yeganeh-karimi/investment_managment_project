@@ -70,6 +70,8 @@ export default function ContactForm() {
           control={control}
           name="message"
           label="متن پیام"
+          textarea
+
 
         />
 

@@ -93,13 +93,14 @@ export function FormScrollableSelectField<
                 >
                   <SelectTrigger
                     className={cn(
-                      "w-full py-5   rounded-md border-2 border-gray-50 bg-gray-50",
+                      "w-full py-6 rounded-xl border-2 border-gray-100 bg-gray-50",
                       "text-sm font-medium text-text-main",
-                      "focus:bg-white focus:ring-0 outline-none",
+                      "focus:bg-white outline-none focus:ring-0 focus-visible:ring-0 focus-visible:ring-offset-0",
+                      "focus:border-primary",
                       "appearance-none cursor-pointer transition-all",
                       "hover:border-gray-200",
                       "flex items-center justify-between flex-row-reverse",
-                      fieldState.error?.message && "border-red-500 ",
+                      fieldState.error?.message && "border-red-500 bg-red-100",
                       selectStyle,
                     )}
                     id={String(name)}
@@ -114,7 +115,7 @@ export function FormScrollableSelectField<
                   </SelectTrigger>
                   <SelectContent
                     position="popper"
-                    className="w-[var(--radix-select-trigger-width)] min-w-full"
+                    className="width: var(--radix-select-trigger-width); min-w-full"
                     sideOffset={4}
                   >
                     <SelectGroup>
