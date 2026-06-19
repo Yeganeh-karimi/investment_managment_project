@@ -3,7 +3,6 @@ import { Sidebar} from '../types/sidebar-types';
 import {
   Folder,
   WalletCards,
-  BarChart2,
   HelpCircle,
   Settings,
   BookDashed,
