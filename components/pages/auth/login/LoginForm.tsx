@@ -1,67 +1,47 @@
 "use client";
+
 import Link from "next/link";
+import { LogIn } from "lucide-react";
 
 import { useForm } from "react-hook-form";
-import { User, Lock, LogIn } from "lucide-react";
+import { zodResolver } from "@hookform/resolvers/zod";
 
-import { Input } from "@/components/ui/input";
+import { FormInputField } from "@/components/ui/FormInputField";
+
 import { LoginFormValues } from "@/lib/types/auth.types";
+import {
+  loginSchema,
+} from "@/lib/validation/auth.validation";
 
 type LoginFormProps = {
   onOtpLogin: () => void;
 };
 
-const mobileRegex = /^09\d{9}$/;
-const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-export default function LoginForm({ onOtpLogin }: LoginFormProps) {
+export default function LoginForm({
+  onOtpLogin,
+}: LoginFormProps) {
   const {
-    register,
     handleSubmit,
-    getValues,
-    setError,
-    formState: { errors },
-  } = useForm<LoginFormValues>();
-
-  const validateUsername = (value: string) => {
-    if (!value) return "نام کاربری الزامی است";
-
-    const isValid =
-      mobileRegex.test(value) || emailRegex.test(value);
-
-    if (!isValid) {
-      return "شماره موبایل یا ایمیل معتبر نیست";
-    }
-
-    return true;
-  };
+    control,
+    trigger,
+  } = useForm<LoginFormValues>({
+    resolver: zodResolver(loginSchema),
+    mode: "onBlur",
+    defaultValues: {
+      username: "",
+      password: "",
+      rememberMe: false,
+    },
+  });
 
   const onSubmit = (data: LoginFormValues) => {
-    const usernameError = validateUsername(data.username);
-
-    if (usernameError !== true) {
-      setError("username", {
-        type: "manual",
-        message: usernameError,
-      });
-      return;
-    }
-
-    console.log("LOGIN WITH PASSWORD:", data);
+    console.log(data);
   };
 
-  const handleOtpLogin = () => {
-    const username = getValues("username");
+  const handleOtpLogin = async () => {
+    const isValid = await trigger("username");
 
-    const error = validateUsername(username);
-
-    if (error !== true) {
-      setError("username", {
-        type: "manual",
-        message: error,
-      });
-      return;
-    }
+    if (!isValid) return;
 
     onOtpLogin();
   };
@@ -82,30 +62,21 @@ export default function LoginForm({ onOtpLogin }: LoginFormProps) {
         </p>
       </div>
 
-      <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
-        <div>
-          <label className="mb-2 flex items-center gap-2 text-sm font-medium">
-            <User className="h-4 w-4" />
-            نام کاربری
-          </label>
+      <form
+        onSubmit={handleSubmit(onSubmit)}
+        className="space-y-5"
+      >
+        <FormInputField
+          control={control}
+          name="username"
+          label="نام کاربری"
+          placeholder="شماره موبایل یا ایمیل"
+          className="mt-2"
+        />
 
-          <Input
-            placeholder="شماره موبایل یا ایمیل"
-            {...register("username", {
-              validate: validateUsername,
-            })}
-          />
-
-          {errors.username && (
-            <p className="mt-1 text-xs text-red-500">
-              {errors.username.message}
-            </p>
-          )}
-        </div>
         <div>
           <div className="mb-2 flex items-center justify-between">
-            <label className="flex items-center gap-2 text-sm font-medium">
-              <Lock className="h-4 w-4" />
+            <label className="text-sm font-medium">
               رمز عبور
             </label>
 
@@ -118,46 +89,35 @@ export default function LoginForm({ onOtpLogin }: LoginFormProps) {
             </button>
           </div>
 
-          <Input
-            type="password"
+          <FormInputField
+            control={control}
+            name="password"
             placeholder="رمز عبور"
-            {...register("password", {
-              required: "رمز عبور الزامی است",
-              minLength: {
-                value: 8,
-                message: "رمز عبور حداقل ۸ کاراکتر باشد",
-              },
-            })}
+            type="password"
+            className="mt-2"
           />
 
-          <div className="mt-6 flex items-center justify-between text-xs">
+          <div className="mt-4 flex items-center justify-between text-xs">
             <label className="flex items-center gap-2 text-text-muted">
               <input
                 type="checkbox"
-                className="h-3 w-3 accent-primary"
-                {...register("rememberMe")}
+                className="accent-primary"
               />
               مرا به خاطر بسپار
             </label>
 
             <Link
               href="/forgot-password"
-              className="text-xs font-medium text-primary hover:underline"
+              className="font-medium text-primary hover:underline"
             >
               فراموشی رمز عبور؟
             </Link>
           </div>
-
-          {errors.password && (
-            <p className="mt-1 text-xs text-red-500">
-              {errors.password.message}
-            </p>
-          )}
         </div>
 
         <button
           type="submit"
-          className="flex h-12 w-full items-center justify-center rounded-lg bg-primary font-bold text-white transition hover:bg-primary-dark"
+          className="flex h-12 w-full items-center justify-center rounded-lg bg-primary font-bold text-white hover:bg-primary-dark transition"
         >
           ورود به سامانه
         </button>
