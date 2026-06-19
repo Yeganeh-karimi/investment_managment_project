@@ -49,7 +49,7 @@ export function InvestmentProjectAmount() {
           </Label>
           <div className="relative flex items-center">
             <Input
-              className="block w-full rounded-xl py-6 pr-4 pl-16 text-right text-2xl font-bold shadow-sm ring-0 placeholder:text-gray-300 focus:ring-2 focus:ring-inset focus:ring-primary  border-gray-200 focus:border-primary sm:leading-6 outline-none transition-all"
+              className="block w-full rounded-xl py-2 pr-4 pl-16 text-right text-2xl font-bold shadow-sm ring-0 placeholder:text-gray-300 focus:ring-2 focus:ring-inset focus:ring-primary  border-gray-200 focus:border-primary sm:leading-6 outline-none transition-all"
               placeholder="0"
               type="number"
               defaultValue={value as number}
