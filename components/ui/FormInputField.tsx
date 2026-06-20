@@ -80,7 +80,7 @@ function FormInputField<T extends FieldValues>({
                   value={displayValue}
                   onChange={(e) => field.onChange(e.target.value)}
                   className={cn(
-                    "w-full min-h-[120px] px-4 py-3 rounded-2xl border-2 bg-gray-50 text-sm font-medium outline-none transition-all",
+                    "w-full min-h-[120px] px-4 py-3 rounded-2xl border-2 border-border bg-gray-50 text-sm font-medium outline-none transition-all",
                     hasError
                       ? "border-red-500 bg-red-50"
                       : "border-gray-100 focus:border-primary",
