@@ -129,7 +129,7 @@ export default function LoginForm({
         </span>
 
         <Link
-          href="/register"
+          href="/sign-up"
           className="mr-2 font-bold text-primary hover:underline"
         >
           ثبت نام

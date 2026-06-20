@@ -7,3 +7,18 @@ export type LoginFormValues = {
 export type OtpFormValues = {
   otp: string;
 };
+
+export type SignupFormValues = {
+  mobile: string;
+  role: "investor" | "executor";
+  terms: boolean;
+};
+
+export type SignupOtpFormValues = {
+  otp: string;
+};
+export type SignupFormData = {
+  mobile: string;
+  username: string;
+  password: string;
+};
