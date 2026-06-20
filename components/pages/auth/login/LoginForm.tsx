@@ -1,140 +1,75 @@
 "use client";
 
-import Link from "next/link";
-import { LogIn } from "lucide-react";
-
-import { useForm } from "react-hook-form";
+import { useForm, SubmitHandler } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { Lock } from "lucide-react";
+import { z } from "zod";
 
 import { FormInputField } from "@/components/ui/FormInputField";
+import { resetPasswordSchema } from "@/lib/validation/auth.validation";
 
-import { LoginFormValues } from "@/lib/types/auth.types";
-import {
-  loginSchema,
-} from "@/lib/validation/auth.validation";
+type ResetPasswordFormValues = z.infer<typeof resetPasswordSchema>;
 
-type LoginFormProps = {
-  onOtpLogin: () => void;
-};
-
-export default function LoginForm({
-  onOtpLogin,
-}: LoginFormProps) {
+export default function ResetPasswordForm() {
   const {
     handleSubmit,
     control,
-    trigger,
-  } = useForm<LoginFormValues>({
-    resolver: zodResolver(loginSchema),
+    formState: { isSubmitting },
+  } = useForm<ResetPasswordFormValues>({
+    resolver: zodResolver(resetPasswordSchema),
     mode: "onBlur",
     defaultValues: {
-      username: "",
       password: "",
-      rememberMe: false,
+      confirmPassword: "",
     },
   });
 
-  const onSubmit = (data: LoginFormValues) => {
-    console.log(data);
-  };
-
-  const handleOtpLogin = async () => {
-    const isValid = await trigger("username");
-
-    if (!isValid) return;
-
-    onOtpLogin();
+  const onSubmit: SubmitHandler<ResetPasswordFormValues> = (data) => {
+    console.log("reset password:", data);
   };
 
   return (
     <>
+      {/* Header */}
       <div className="mb-8 text-center">
-        <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10">
-          <LogIn className="h-7 w-7 text-primary" />
+        <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-xl bg-primary/10">
+          <Lock className="h-8 w-8 text-primary" />
         </div>
 
         <h1 className="mb-2 text-2xl font-bold">
-          ورود به حساب کاربری
+          تنظیم رمز جدید
         </h1>
 
         <p className="text-sm text-text-muted">
-          دسترسی امن به سامانه مدیریت سرمایه‌گذاری
+          رمز عبور جدید خود را وارد کنید
         </p>
       </div>
 
-      <form
-        onSubmit={handleSubmit(onSubmit)}
-        className="space-y-5"
-      >
+      {/* Form */}
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
+
         <FormInputField
           control={control}
-          name="username"
-          label="نام کاربری"
-          placeholder="شماره موبایل یا ایمیل"
-          className="mt-2"
+          name="password"
+          label="رمز عبور جدید"
+          type="password"
         />
 
-        <div>
-          <div className="mb-2 flex items-center justify-between">
-            <label className="text-sm font-medium">
-              رمز عبور
-            </label>
-
-            <button
-              type="button"
-              onClick={handleOtpLogin}
-              className="text-xs font-bold text-primary"
-            >
-              ورود با کد یکبار مصرف
-            </button>
-          </div>
-
-          <FormInputField
-            control={control}
-            name="password"
-            placeholder="رمز عبور"
-            type="password"
-            className="mt-2"
-          />
-
-          <div className="mt-4 flex items-center justify-between text-xs">
-            <label className="flex items-center gap-2 text-text-muted">
-              <input
-                type="checkbox"
-                className="accent-primary"
-              />
-              مرا به خاطر بسپار
-            </label>
-
-            <Link
-              href="/forgot-password"
-              className="font-medium text-primary hover:underline"
-            >
-              فراموشی رمز عبور؟
-            </Link>
-          </div>
-        </div>
+        <FormInputField
+          control={control}
+          name="confirmPassword"
+          label="تکرار رمز عبور"
+          type="password"
+        />
 
         <button
           type="submit"
-          className="flex h-12 w-full items-center justify-center rounded-lg bg-primary font-bold text-white hover:bg-primary-dark transition"
+          disabled={isSubmitting}
+          className="h-12 w-full rounded-xl bg-primary font-bold text-white transition hover:bg-primary-dark disabled:opacity-60"
         >
-          ورود به سامانه
+          ذخیره رمز جدید
         </button>
       </form>
-
-      <div className="mt-8 border-t pt-6 text-center text-sm">
-        <span className="text-text-muted">
-          حساب کاربری ندارید؟
-        </span>
-
-        <Link
-          href="/sign-up"
-          className="mr-2 font-bold text-primary hover:underline"
-        >
-          ثبت نام
-        </Link>
-      </div>
     </>
   );
 }

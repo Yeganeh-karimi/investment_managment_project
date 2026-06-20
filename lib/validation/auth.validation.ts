@@ -43,3 +43,27 @@ export const loginSchema = z.object({
   password: z.string().min(1, "رمز عبور الزامی است"),
   rememberMe: z.boolean().optional(),
 });
+
+
+export const forgotPasswordSchema = z.object({
+  mobile: z
+    .string()
+    .min(1, "شماره موبایل الزامی است")
+    .regex(/^09\d{9}$/, "شماره موبایل معتبر نیست"),
+});
+
+
+export const resetPasswordSchema = z
+  .object({
+    password: z
+      .string()
+      .min(8, "رمز عبور باید حداقل ۸ کاراکتر باشد"),
+
+    confirmPassword: z
+      .string()
+      .min(8, "تکرار رمز عبور الزامی است"),
+  })
+  .refine((data) => data.password === data.confirmPassword, {
+    message: "رمز عبور و تکرار آن یکسان نیست",
+    path: ["confirmPassword"],
+  });

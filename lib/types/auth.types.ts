@@ -22,3 +22,6 @@ export type SignupFormData = {
   username: string;
   password: string;
 };
+export type ForgotPasswordFormValues = {
+  mobile: string;
+};
