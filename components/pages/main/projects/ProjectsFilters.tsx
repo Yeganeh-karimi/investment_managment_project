@@ -11,7 +11,6 @@ export default function ProjectsFilters() {
     <section className="rounded-xl border border-border bg-white p-5 shadow-sm">
       <div className="grid grid-cols-1 gap-4 md:grid-cols-12 md:items-end">
 
-        {/* Search */}
         <div className="md:col-span-4 lg:col-span-5">
           <label className="mb-1.5 block text-xs font-semibold uppercase text-text-muted">
             جستجو در نمادها
@@ -27,7 +26,6 @@ export default function ProjectsFilters() {
           </div>
         </div>
 
-        {/* Industry */}
         <div className="md:col-span-3 lg:col-span-3">
           <label className="mb-1.5 block text-xs font-semibold uppercase text-text-muted">
             صنعت
@@ -46,7 +44,6 @@ export default function ProjectsFilters() {
           </div>
         </div>
 
-        {/* Status */}
         <div className="md:col-span-3 lg:col-span-2">
           <label className="mb-1.5 block text-xs font-semibold uppercase text-text-muted">
             وضعیت نماد
@@ -64,7 +61,6 @@ export default function ProjectsFilters() {
           </div>
         </div>
 
-        {/* Financial Filters Button */}
         <div className="md:col-span-2 lg:col-span-2">
           <FinancialFiltersSheet>
             <button
