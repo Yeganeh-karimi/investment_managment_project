@@ -9,31 +9,40 @@ export default function BasicCompanyInformation() {
         title="اطلاعات پایه سازمان"
         icon={<Building />}
       />
+
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+
         <FormInputContext
           name="companyNameFn"
           label="نام شرکت / سازمان (فارسی)"
         />
+
         <FormInputContext
           name="companyNameEn"
           label="نام شرکت / سازمان (لاتین)"
         />
+
         <FormInputContext
           name="CeoNameFn"
           label="نام مدیرعامل یا مدیر سازمان (فارسی)"
         />
-        <FormInputContext
-          name="CeoNameEn"
-          label="نام مدیرعامل یا مدیر سازمان (لاتین)"
-        />
+
         <FormInputContext
           name="managerNameFa"
           label="نام خانوادگی مدیر (فارسی)"
         />
+
+        {/* ✅ اصلاح‌شده */}
         <FormInputContext
-          name="managerNameFa"
-          label="نام خانوادگی مدیر (لاتین)"
+          name="password"
+          label="رمز عبور"
         />
+
+        <FormInputContext
+          name="confirmPassword"
+          label="تکرار رمز عبور"
+        />
+
       </div>
     </>
   );

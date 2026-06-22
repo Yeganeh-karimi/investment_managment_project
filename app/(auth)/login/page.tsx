@@ -2,17 +2,8 @@
 
 import AuthCard from "@/components/pages/auth/login/AuthCard";
 import LoginForm from "@/components/pages/auth/login/LoginForm";
-import OtpForm from "@/components/pages/auth/login/OtpForm";
-import { useAuth } from "@/lib/hooks/useAuth";
-
 
 export default function AuthPage() {
-  const {
-    mode,
-    showOtpForm,
-    showLoginForm,
-  } = useAuth();
-
   return (
     <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-background-light p-4">
 
@@ -22,15 +13,7 @@ export default function AuthPage() {
 
       <div className="relative z-10 w-full max-w-[480px]">
         <AuthCard>
-          {mode === "login" ? (
-            <LoginForm
-              onOtpLogin={showOtpForm}
-            />
-          ) : (
-            <OtpForm
-              onBack={showLoginForm}
-            />
-          )}
+          <LoginForm />
         </AuthCard>
 
         <div className="mt-8 text-center">
