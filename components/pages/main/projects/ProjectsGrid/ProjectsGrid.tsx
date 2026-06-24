@@ -1,29 +1,54 @@
 import ProjectCard from "./ProjectCard";
 import { Project } from "@/lib/types/project";
 
-const mockProjects: Project[] = [
-  {
-    id: "1",
-    title: "توسعه خط تولید پلیمری",
-    symbol: "IP-204",
-    description:
-      "طرح توسعه کارخانه تولید قطعات پلیمری پیشرفته جهت صادرات",
-    industry: "industrial",
-    image: "/images/img-1.jpg",
-    status: "active",
-    progress: 65,
-    targetAmount: 50000,
-    raisedAmount: 32500,
-    profit: 32,
-    chartData: [30, 45, 40, 65, 55, 85],
-  },
-];
+type ProjectsGridProps = {
+  projects: Project[];
+};
 
-export default function ProjectsGrid() {
+export default function ProjectsGrid({
+  projects,
+}: ProjectsGridProps) {
+  if (!projects.length) {
+    return (
+      <div
+        className="
+          mt-10
+          rounded-2xl
+          border
+          border-dashed
+          border-border
+          bg-white
+          p-12
+          text-center
+        "
+      >
+        <h3 className="font-bold">
+          پروژه‌ای پیدا نشد
+        </h3>
+
+        <p className="mt-2 text-sm text-muted-foreground">
+          فیلترهای انتخابی خود را تغییر دهید.
+        </p>
+      </div>
+    );
+  }
+
   return (
-    <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
-      {mockProjects.map((project) => (
-        <ProjectCard key={project.id} project={project} />
+    <section
+      className="
+        mt-8
+        grid
+        grid-cols-1
+        gap-6
+        md:grid-cols-2
+        xl:grid-cols-3
+      "
+    >
+      {projects.map((project) => (
+        <ProjectCard
+          key={project.id}
+          project={project}
+        />
       ))}
     </section>
   );

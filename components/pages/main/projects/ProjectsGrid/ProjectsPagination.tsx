@@ -1,30 +1,96 @@
+import {
+  Pagination,
+  PaginationContent,
+  PaginationItem,
+  PaginationLink,
+  PaginationEllipsis,
+} from "@/components/ui/pagination";
+
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 export default function ProjectsPagination() {
   return (
-    <div className="flex justify-center mt-10">
-      <div className="flex items-center gap-2">
+    <div className="mt-12">
+      <Pagination>
+        <PaginationContent className="gap-2">
+          <PaginationItem>
+            <PaginationLink
+              href="#"
+              className="
+                h-10 w-10 rounded-xl border border-border
+                hover:border-primary hover:text-primary
+              "
+            >
+              <ChevronRight className="h-4 w-4" />
+            </PaginationLink>
+          </PaginationItem>
+          <PaginationItem>
+            <PaginationLink
+              href="#"
+              isActive
+              className="
+                h-10 w-10 rounded-xl
+                bg-primary text-white
+                border-primary
+                hover:bg-primary-dark
+              "
+            >
+              ۱
+            </PaginationLink>
+          </PaginationItem>
 
-        <button className="p-2 border rounded-lg">
-          <ChevronRight />
-        </button>
+          <PaginationItem>
+            <PaginationLink
+              href="#"
+              className="
+                h-10 w-10 rounded-xl border border-border
+                hover:border-primary hover:text-primary
+              "
+            >
+              ۲
+            </PaginationLink>
+          </PaginationItem>
 
-        <button className="w-10 h-10 bg-primary text-white rounded-lg">
-          1
-        </button>
+          <PaginationItem>
+            <PaginationLink
+              href="#"
+              className="
+                h-10 w-10 rounded-xl border border-border
+                hover:border-primary hover:text-primary
+              "
+            >
+              ۳
+            </PaginationLink>
+          </PaginationItem>
 
-        <button className="w-10 h-10 border rounded-lg">2</button>
-        <button className="w-10 h-10 border rounded-lg">3</button>
+          <PaginationItem>
+            <PaginationEllipsis />
+          </PaginationItem>
 
-        <span className="px-2">...</span>
-
-        <button className="w-10 h-10 border rounded-lg">8</button>
-
-        <button className="p-2 border rounded-lg">
-          <ChevronLeft />
-        </button>
-
-      </div>
+          <PaginationItem>
+            <PaginationLink
+              href="#"
+              className="
+                h-10 w-10 rounded-xl border border-border
+                hover:border-primary hover:text-primary
+              "
+            >
+              ۸
+            </PaginationLink>
+          </PaginationItem>
+          <PaginationItem>
+            <PaginationLink
+              href="#"
+              className="
+                h-10 w-10 rounded-xl border border-border
+                hover:border-primary hover:text-primary
+              "
+            >
+              <ChevronLeft className="h-4 w-4" />
+            </PaginationLink>
+          </PaginationItem>
+        </PaginationContent>
+      </Pagination>
     </div>
   );
 }

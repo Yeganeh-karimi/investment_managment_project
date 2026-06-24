@@ -1,81 +1,187 @@
+import Image from "next/image";
+import { Button } from "@/components/ui/button";
+import {
+  TrendingUp,
+  Lock,
+  ArrowLeft,
+} from "lucide-react";
+
 import { Project } from "@/lib/types/project";
+
+const statusConfig = {
+  active: {
+    label: "پذیره‌نویسی فعال",
+    badge:
+      "bg-primary/10 text-primary border-primary/20",
+  },
+
+  funded: {
+    label: "تکمیل تأمین مالی",
+    badge:
+      "bg-blue-50 text-blue-600 border-blue-200",
+  },
+
+  closed: {
+    label: "بسته شده",
+    badge:
+      "bg-amber-50 text-amber-700 border-amber-200",
+  },
+};
 
 export default function ProjectCard({
   project,
 }: {
   project: Project;
 }) {
-  return (
-    <article className="group flex flex-col overflow-hidden rounded-xl border border-border bg-white shadow-sm transition hover:shadow-lg">
+  const status = statusConfig[project.status];
 
-      {/* IMAGE */}
-      <div className="relative h-44 overflow-hidden">
-        <img
+  return (
+    <article
+      className="
+        group
+        overflow-hidden
+        rounded-2xl
+        border
+        border-border
+        bg-white
+        shadow-sm
+        transition-all
+        duration-300
+        hover:-translate-y-1
+        hover:shadow-xl
+      "
+    >
+
+      <div className="relative h-52 overflow-hidden">
+        <Image
+          fill
           src={project.image}
           alt={project.title}
-          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+          className="
+            object-cover
+            transition-transform
+            duration-700
+            group-hover:scale-105
+          "
         />
 
-        {/* STATUS BADGE */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
+
         <div className="absolute right-3 top-3">
-          <span className="rounded-full bg-white/90 px-3 py-1 text-xs font-bold text-primary backdrop-blur">
-            {project.status === "active" && "پذیره‌نویسی فعال"}
-            {project.status === "funded" && "تکمیل شده"}
-            {project.status === "closed" && "بسته شده"}
+          <span
+            className={`
+              rounded-full
+              border
+              px-3
+              py-1
+              text-xs
+              font-bold
+              backdrop-blur
+              ${status.badge}
+            `}
+          >
+            {status.label}
           </span>
+        </div>
+
+        <div className="absolute bottom-4 right-4 text-white">
+          <p className="text-xs opacity-80">
+            {project.industry}
+          </p>
+
+          <h3 className="mt-1 text-lg font-bold">
+            {project.title}
+          </h3>
         </div>
       </div>
 
-      {/* CONTENT */}
-      <div className="flex flex-1 flex-col p-5 gap-4">
+      <div className="flex flex-col gap-5 p-5">
+        <div className="flex items-center justify-between">
+          <span
+            className="
+              rounded-lg
+              border
+              border-border
+              bg-muted
+              px-2
+              py-1
+              text-xs
+              text-muted-foreground
+            "
+          >
+            {project.symbol}
+          </span>
 
-        <div>
-          <div className="flex justify-between items-start">
-            <h3 className="text-lg font-bold text-text-main group-hover:text-primary transition">
-              {project.title}
-            </h3>
-
-            <span className="text-xs text-gray-500 border px-2 py-0.5 rounded">
-              {project.symbol}
-            </span>
-          </div>
-
-          <p className="mt-2 text-sm text-text-muted line-clamp-2">
-            {project.description}
-          </p>
+          <span className="text-sm font-bold text-primary">
+            سود {project.profit}%
+          </span>
         </div>
 
-        {/* PROGRESS */}
+        <p className="line-clamp-2 text-sm text-muted-foreground">
+          {project.description}
+        </p>
+
         <div>
-          <div className="flex justify-between text-xs mb-2">
-            <span>پیشرفت تأمین مالی</span>
-            <span className="font-bold text-primary">
-              {project.progress}%
+          <div className="mb-2 flex items-center justify-between">
+            <span className="text-xs text-muted-foreground">
+              پیشرفت تأمین مالی
             </span>
+
+            <div className="flex items-center gap-1 font-bold text-primary">
+              <TrendingUp className="h-4 w-4" />
+
+              {project.progress}%
+            </div>
           </div>
 
-          <div className="h-2 w-full rounded-full bg-gray-100">
+          <div className="h-2 overflow-hidden rounded-full bg-muted">
             <div
-              className="h-2 rounded-full bg-primary"
-              style={{ width: `${project.progress}%` }}
+              className="h-full rounded-full bg-primary transition-all"
+              style={{
+                width: `${project.progress}%`,
+              }}
             />
           </div>
         </div>
 
-        {/* FOOTER NUMBERS */}
-        <div className="grid grid-cols-2 gap-2 text-xs">
-          <div className="rounded-lg bg-gray-50 p-2 text-center">
-            هدف: {project.targetAmount.toLocaleString()}
+        <div className="grid grid-cols-2 overflow-hidden rounded-xl border border-border">
+          <div className="bg-muted/30 p-3 text-center">
+            <p className="mb-1 text-[11px] text-muted-foreground">
+              مبلغ هدف
+            </p>
+
+            <p className="font-bold">
+              {project.targetAmount.toLocaleString()}
+            </p>
           </div>
-          <div className="rounded-lg bg-gray-50 p-2 text-center">
-            جذب: {project.raisedAmount.toLocaleString()}
+
+          <div className="border-r border-border bg-muted/30 p-3 text-center">
+            <p className="mb-1 text-[11px] text-muted-foreground">
+              جذب شده
+            </p>
+
+            <p className="font-bold">
+              {project.raisedAmount.toLocaleString()}
+            </p>
           </div>
         </div>
 
-        {/* CTA */}
-        <button className="mt-auto rounded-lg border py-2 text-sm font-bold transition hover:bg-primary hover:text-white">
-          بررسی پروژه
-        </button>
+        <Button
+          className="mt-auto w-full text-white gap-2"
+          disabled={project.status === "closed"}
+        >
+          {project.status === "closed" ? (
+            <>
+              <Lock className="h-4 w-4" />
+              بسته شده
+            </>
+          ) : (
+            <>
+              بررسی پروژه
+              <ArrowLeft className="h-4 w-4" />
+            </>
+          )}
+        </Button>
       </div>
     </article>
   );

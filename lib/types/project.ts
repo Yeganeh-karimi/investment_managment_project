@@ -1,19 +1,27 @@
-export type ProjectStatus = "active" | "funded" | "closed";
+export type ProjectStatus =
+  | "active"
+  | "funded"
+  | "closed";
 
 export type Project = {
   id: string;
+
   title: string;
   symbol: string;
   description: string;
+
   industry: string;
+
   image: string;
 
   status: ProjectStatus;
 
-  progress: number; 
+  progress: number;
+
   targetAmount: number;
   raisedAmount: number;
 
   profit: number;
+
   chartData: number[];
 };
