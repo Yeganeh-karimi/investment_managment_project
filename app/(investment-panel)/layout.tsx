@@ -5,12 +5,14 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import PanelHeader from "@/components/layouts/PanelHeader";
 import MobileSidebar from "@/components/layouts/UseMobileSidebar";
 
+
 export default function DashboardLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   return (
+
     <SidebarProvider defaultOpen={true}>
       <TooltipProvider>
         <div className="flex h-screen w-full bg-gray-50 relative"> 

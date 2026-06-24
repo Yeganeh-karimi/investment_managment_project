@@ -3,10 +3,11 @@ import { Sidebar} from '../types/sidebar-types';
 import {
   Folder,
   WalletCards,
-  BarChart2,
   HelpCircle,
   Settings,
-  BookDashed, 
+  BookDashed,
+  TrendingUpDown,
+  ClipboardClock
 } from 'lucide-react';
 
 export const SIDEBARE_ITEMS: Sidebar[] = [
@@ -22,7 +23,7 @@ export const SIDEBARE_ITEMS: Sidebar[] = [
     title: "پروژه ها",
     icon: Folder,
      subItems: [
-      {
+      { id: "investment-projects",
         title: "سرمایه گذاری در پروژه",
         href: "/invest-project/investment-projects", 
       },
@@ -34,22 +35,20 @@ export const SIDEBARE_ITEMS: Sidebar[] = [
     title: "کیف پول",
     icon: WalletCards,
   },
- {
-    id: 'reports-3',
-    href: '/invest-reports', 
-    title: "گزارش ها",
-    icon: BarChart2,
-    subItems: [
-      {
-        title: "سود و زیان",
-        href: "/invest-reports/profit-loss", 
-      },
-      {
-        title: "تراکنش‌ها",
-        href: "/invest-reports/transactions", 
-      }
-    ]
-  },
+{
+  id:"profit-loss",
+  href: "/profit-report",
+  title: "سود و زیان",
+  icon: TrendingUpDown
+},
+
+{
+  id:"transactions",
+  href: "/transaction-history",
+  title: "تاریخچه تراکنش ها",
+  icon: ClipboardClock
+},
+  
   {
     id: 'support-4',
     href: '/invest-support',

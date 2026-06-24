@@ -1,3 +1,4 @@
+"use client"
 import { AvatarImage, AvatarFallback, Avatar } from "../ui/avatar";
 import { SidebarFooter, SidebarMenuButton } from "../ui/sidebar";
 import { useSidebar } from "@/components/ui/sidebar";
