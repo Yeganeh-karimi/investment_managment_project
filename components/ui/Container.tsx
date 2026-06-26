@@ -12,7 +12,7 @@ export default function Container({ children, className, ...props }: Props) {
       className={cn(
         "container",
         " mx-auto flex flex-col gap-8",
-        "w-[90%] mx-auto",
+        " mx-auto",
         className,
       )}
       {...props}
