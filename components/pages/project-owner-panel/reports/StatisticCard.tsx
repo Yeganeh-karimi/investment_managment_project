@@ -1,5 +1,4 @@
 "use client";
-
 import { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
@@ -21,7 +20,7 @@ export default function StatisticCard({
   footer,
 }: StatisticCardProps) {
   return (
-    <div className="group rounded-xl border border-gray-200 bg-white p-5 shadow-sm transition-all hover:border-primary/30">
+    <div className="group rounded-xl border border-gray-200 bg-white p-5 shadow-sm transition-all hover:border-primary/30 mt-8 mb-8">
       <div className="flex items-start justify-between">
         <div>
           <p className="text-xs font-medium text-text-muted">
