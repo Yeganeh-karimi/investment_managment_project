@@ -1,5 +1,5 @@
 export default function Page(){
     return(
-        <h1>this is Financing page</h1>
+        <h1>this is financing page</h1>
     )
 }
