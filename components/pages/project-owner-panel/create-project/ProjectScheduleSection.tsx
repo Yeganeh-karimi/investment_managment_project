@@ -43,6 +43,7 @@ export default function ProjectScheduleSection({
           name="duration"
           label="مدت تامین مالی (ماه)"
           type="number"
+        
         />
       </div>
     </div>

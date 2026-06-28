@@ -193,3 +193,12 @@ body {
     background: var(--gray-500);
   }
 }
+
+
+.input1{
+  border: 1px solid red;
+}
+
+.input2{
+  border:''
+}
