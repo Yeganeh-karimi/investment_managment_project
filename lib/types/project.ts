@@ -1,12 +1,27 @@
-export interface Project {
-  id: number;
+export type ProjectStatus =
+  | "active"
+  | "funded"
+  | "closed";
+
+export type Project = {
+  id: string;
+
   title: string;
-  category: string;
+  symbol: string;
   description: string;
+
+  industry: string;
+
   image: string;
 
-  targetAmount: number;
-  fundedAmount: number;
+  status: ProjectStatus;
 
-  investors: number;
-}
+  progress: number;
+
+  targetAmount: number;
+  raisedAmount: number;
+
+  profit: number;
+
+  chartData: number[];
+};
