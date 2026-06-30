@@ -111,9 +111,9 @@ function FormDatePickerField<T extends FieldValues>({
                       id={name}
                       placeholder={placeholder}
                       className={cn(
-                        "w-full border-none bg-transparent focus-visible:ring-0 px-4 py-5.5 text-sm ",
-                        hasError && "text-red-900 placeholder:text-red-300",
-                      )}
+                     "border-none bg-transparent focus-visible:ring-0",
+                      hasError && "text-red-900 placeholder:text-red-300",
+                    )}
                     />
                     <div
                       className={cn(

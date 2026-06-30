@@ -13,10 +13,10 @@ export default function DashboardLayout({
 }) {
   return (
 
-    <SidebarProvider defaultOpen={true}>
+    <SidebarProvider defaultOpen={true} >
       <TooltipProvider>
         <div className="flex h-screen w-full bg-gray-50 relative"> 
-          <AppSidebar />
+          <AppSidebar  />
           <div className="flex flex-1 flex-col overflow-hidden">
             <PanelHeader />
             <main className="flex-1 overflow-y-auto p-6">

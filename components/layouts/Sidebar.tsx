@@ -1,11 +1,24 @@
 'use client'
-import {Sidebar} from "@/components/ui/sidebar"
+
+import { Sidebar } from "@/components/ui/sidebar"
 import UserSidebarFooter from "./UserSidebarFooter"
 import UseSidebarHeader from "./UseSidebarHeader"
 import UseSidebarContant from "./UseSidebarContant"
 
-export default function AppSidebar() {
-  
+import { SIDEBARE_ITEMS } from "@/lib/constants/sidebar"
+import { Sidebar as SidebarType } from "@/lib/types/sidebar-types"
+
+
+type AppSidebarProps = {
+  items?: SidebarType[]
+}
+
+
+export default function AppSidebar({
+  items = SIDEBARE_ITEMS
+}: AppSidebarProps) {
+
+
   return (
     <Sidebar 
       variant="sidebar" 
@@ -14,7 +27,7 @@ export default function AppSidebar() {
       className="border-gray-100 bg-white shadow-sm"
     >
       <UseSidebarHeader />
-      <UseSidebarContant />
+      <UseSidebarContant items={items} />
       <UserSidebarFooter/>
     </Sidebar>
   )

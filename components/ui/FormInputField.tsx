@@ -29,8 +29,6 @@ interface Props<
   rules?: RegisterOptions<T, Path<T>>;
   type?: HTMLInputElement["type"];
   nuSeparator?: boolean;
-  textarea?: boolean;
-
 }
 
 function FormInputField<T extends FieldValues>({
@@ -41,7 +39,6 @@ function FormInputField<T extends FieldValues>({
   rules,
   type,
   nuSeparator = false,
-  textarea = false,
   ...props
 }: Props<T>) {
   return (
@@ -67,52 +64,36 @@ function FormInputField<T extends FieldValues>({
               ? ""
               : type === "number" && nuSeparator
                 ? toPersianDigits(
-                  String(field.value).replace(/\B(?=(\d{3})+(?!\d))/g, ","),
-                )
+                    String(field.value).replace(/\B(?=(\d{3})+(?!\d))/g, ","),
+                  )
                 : String(field.value);
 
           return (
             <>
-              {textarea ? (
-                <textarea
-                  id={name}
-                  {...(props as any)}
-                  value={displayValue}
-                  onChange={(e) => field.onChange(e.target.value)}
-                  className={cn(
-                    "w-full min-h-[120px] px-4 py-3 rounded-2xl border-2 bg-gray-50 text-sm font-medium outline-none transition-all",
-                    hasError
-                      ? "border-red-500 bg-red-50"
-                      : "border-gray-100 focus:border-primary",
-                    className,
-                  )}
-                />
-              ) : (
-                <Input
-                  id={name}
-                  {...props}
-                  type={type}
-                  inputMode={type === "number" ? "numeric" : undefined}
-                  value={displayValue}
-                  onChange={(e) => {
-                    if (type !== "number" || !nuSeparator) {
-                      field.onChange(e.target.value);
-                      return;
-                    }
+              <Input
+                id={name}
+                {...props}
+                type={type}
+                inputMode={type === "number" ? "numeric" : undefined}
+                value={displayValue}
+                onChange={(e) => {
+                  if (type !== "number" || !nuSeparator) {
+                    field.onChange(e.target.value);
+                    return;
+                  }
 
-                    const raw = normalizeNumber(e.target.value).replace(/,/g, "");
-                    const num = Number(raw);
-                    field.onChange(!isNaN(num) ? num : undefined);
-                  }}
-                  className={cn(
-                    "w-full h-12 px-4 rounded-2xl border-2 bg-gray-50 text-sm font-medium outline-none transition-all",
-                    hasError
-                      ? "border-red-500 bg-red-50"
-                      : "border-gray-100 focus:border-primary",
-                    className,
-                  )}
-                />
-              )}
+                  const raw = normalizeNumber(e.target.value).replace(/,/g, "");
+                  const num = Number(raw);
+                  field.onChange(!isNaN(num) ? num : undefined);
+                }}
+                className={cn(
+                  "w-full h-12 px-4 rounded-2xl border-2 bg-gray-50 text-sm font-medium outline-none transition-all",
+                  hasError
+                    ? "border-red-500 text-red-900 placeholder:text-red-300 focus:border-red-500 focus:ring-0 bg-red-50"
+                    : "border-gray-100 text-gray-900 focus:border-primary focus:bg-white hover:border-gray-200",
+                  className,
+                )}
+              />
 
               {hasError && (
                 <p className="text-red-500 text-[11px] font-medium mt-1">
