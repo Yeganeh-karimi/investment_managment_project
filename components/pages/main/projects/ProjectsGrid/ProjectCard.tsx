@@ -161,7 +161,7 @@ export default function ProjectCard({
             </p>
 
             <p className="font-bold">
-              {project.raisedAmount.toLocaleString()}
+              {project.fundedAmount.toLocaleString()}
             </p>
           </div>
         </div>

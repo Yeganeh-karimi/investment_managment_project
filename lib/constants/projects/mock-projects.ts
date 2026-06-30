@@ -9,6 +9,7 @@ export const mockProjects: Project[] = [
       "طرح توسعه کارخانه تولید قطعات پلیمری پیشرفته جهت صادرات",
 
     industry: "صنعتی",
+    category: "صنعتی",
 
     image: "/images/img-1.jpg",
 
@@ -17,7 +18,9 @@ export const mockProjects: Project[] = [
     progress: 65,
 
     targetAmount: 50000,
-    raisedAmount: 32500,
+    fundedAmount: 32500,
+
+    investors: 128,
 
     profit: 32,
 
@@ -32,6 +35,7 @@ export const mockProjects: Project[] = [
       "احداث نیروگاه خورشیدی ۲۰ مگاواتی در منطقه مرکزی کشور",
 
     industry: "انرژی",
+    category: "انرژی",
 
     image: "/images/img-1.jpg",
 
@@ -40,7 +44,9 @@ export const mockProjects: Project[] = [
     progress: 100,
 
     targetAmount: 120000,
-    raisedAmount: 120000,
+    fundedAmount: 120000,
+
+    investors: 215,
 
     profit: 28,
 
@@ -55,6 +61,7 @@ export const mockProjects: Project[] = [
       "پلتفرم تحلیل داده مبتنی بر هوش مصنوعی برای صنایع مالی",
 
     industry: "فناوری",
+    category: "فناوری",
 
     image: "/images/img-1.jpg",
 
@@ -63,20 +70,24 @@ export const mockProjects: Project[] = [
     progress: 100,
 
     targetAmount: 35000,
-    raisedAmount: 35000,
+    fundedAmount: 35000,
+
+    investors: 86,
 
     profit: 35,
 
     chartData: [25, 35, 55, 75, 95, 100],
   },
+
   {
     id: "4",
     title: "استارتاپ هوش مصنوعی",
-    symbol: "IP-206",
+    symbol: "IP-207",
     description:
       "پلتفرم تحلیل داده مبتنی بر هوش مصنوعی برای صنایع مالی",
 
     industry: "فناوری",
+    category: "فناوری",
 
     image: "/images/img-1.jpg",
 
@@ -85,7 +96,9 @@ export const mockProjects: Project[] = [
     progress: 100,
 
     targetAmount: 35000,
-    raisedAmount: 35000,
+    fundedAmount: 35000,
+
+    investors: 104,
 
     profit: 35,
 
