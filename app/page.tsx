@@ -1,8 +1,6 @@
+import { redirect } from "next/navigation"
 
 export default function Page() {
+    redirect('/landing')
 
-    return <div className="p-4">
-        landing page
-
-    </div>
 }

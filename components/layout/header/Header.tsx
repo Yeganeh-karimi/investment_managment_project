@@ -23,7 +23,7 @@ export default function Header() {
     <header className="sticky top-0 z-50 w-full bg-surface/80 backdrop-blur-md border-b border-border">
       <div className="max-w-7xl mx-auto px-4 h-14 flex items-center justify-between">
 
-        <Link href="/home-page" className="flex items-center gap-2">
+        <Link href="/" className="flex items-center gap-2">
           <div className="w-7 h-7 bg-primary rounded-md flex items-center justify-center text-white">
             <Infinity />
           </div>
