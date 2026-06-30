@@ -17,7 +17,7 @@ export default function ProjectSearchField({
 }: Props) {
   return (
     <div className="relative">
-      <Search className="absolute right-3 top-7 text-gray-400" />
+      <Search className="absolute right-3 w-6 h-6 top-8 text-gray-400" />
 
       <FormInputField
         control={control}
