@@ -1,5 +1,5 @@
 export default function Page(){
     return(
-        <h1>this is activity report page</h1>
+        <h1>this is account setting page</h1>
     )
 }

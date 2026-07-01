@@ -5,7 +5,6 @@ import AppSidebar from "@/components/layouts/Sidebar";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import PanelHeader from "@/components/layouts/PanelHeader";
 import MobileSidebar from "@/components/layouts/UseMobileSidebar";
-import { PROJECT_OWNER_SIDEBAR } from "@/lib/constants/project-owner-panel/project-owner-sidebar";
 import { ADMIN_SIDEBAR } from "@/lib/constants/admin/admin-sidebar";
 
 

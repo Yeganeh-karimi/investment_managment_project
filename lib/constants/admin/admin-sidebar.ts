@@ -12,7 +12,7 @@ import {
 export const ADMIN_SIDEBAR = [
   {
     id: "dashboard-admin",
-    href: "/project-owner-panel",
+    href: "/",
     title: "داشبورد",
     icon: BookDashed,
   },
@@ -39,22 +39,22 @@ export const ADMIN_SIDEBAR = [
   },
 
    {
-    id: "admin-system-activity-report-management",
-    href: "/admin-system-activity-report-management",
+    id: "admin-system-activity-report-manegement",
+    href: "/admin-system-activity-report-manegement",
     title: "گزارش فعالیت های سیستم",
     icon: Settings,
   },
 
   {
-    id: "admin-ticket-management",
-    href: "/admin-ticket-management",
+    id: "admin-ticket-manegement",
+    href: "/admin-ticket-manegement",
     title: "تیکت",
     icon: MessagesSquare,
   },
 
   {
-    id: "admin-account-setting",
-    href: "/admin-account-setting",
+    id: "admin-account-settings",
+    href: "/admin-account-settings",
     title: "تنظیمات",
     icon: Settings,
   },
