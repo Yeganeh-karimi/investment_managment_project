@@ -13,7 +13,6 @@ export default function InvestWalletPage() {
           description="نمای کلی مالی و مدیریت موجودی حساب شما"
         />
       </div>
-      
       <InvestWalletCards />
       <RequestManagement />
       <WalletTransactionTable />

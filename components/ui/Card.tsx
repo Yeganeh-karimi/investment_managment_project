@@ -1,4 +1,4 @@
-// components/ui/Card.tsx
+// components/ui/smart-card.tsx
 import { ReactNode } from 'react';
 import { LucideIcon } from 'lucide-react';
 
