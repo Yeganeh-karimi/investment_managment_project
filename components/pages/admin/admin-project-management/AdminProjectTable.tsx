@@ -20,14 +20,18 @@
          </> ), },
           { header: "وضعیت", 
             accessor: (row) => ( 
-          <AdminProjectManagementStatusBadge status={row.status} /> ), },
+          <AdminProjectManagementStatusBadge
+           status={row.status} /> ),
+           },
            { header: "عملیات", accessor: (row) => (
-             <AdminProjectManagementActions project={row} /> ), },
+             <AdminProjectManagementActions project={row} /> ),
+             },
              ]; 
              return ( 
              <ReusableTable 
               data={adminProjectManagementData}
-               columns={columns} enablePagination
+               columns={columns} 
+               enablePagination
                 itemsPerPage={2}
                 />
                );
