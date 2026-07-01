@@ -11,6 +11,7 @@ export type Project = {
   description: string;
 
   industry: string;
+  category: string;
 
   image: string;
 
@@ -19,7 +20,9 @@ export type Project = {
   progress: number;
 
   targetAmount: number;
-  raisedAmount: number;
+  fundedAmount: number;
+
+  investors: number;
 
   profit: number;
 
