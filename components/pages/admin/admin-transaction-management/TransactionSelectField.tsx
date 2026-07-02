@@ -14,12 +14,12 @@ export default function TransactionSelect({
 }: Props) {
   return (
     <FormScrollableSelectField
-      control={control}
-      name="transaction"
-      label="نوع تراکنش"
-      options={transaction}
-      getOptionLabel={(item) => item.title}
-      getOptionValue={(item) => item.id}
-    />
+  control={control}
+  name="transactionType"
+  label="وضعیت"
+  options={transaction}
+  getOptionLabel={(item) => item.title}
+  getOptionValue={(item) => item.id}
+/>
   );
 }

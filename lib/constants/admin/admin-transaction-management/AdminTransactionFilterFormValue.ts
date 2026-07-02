@@ -4,15 +4,15 @@ export const transaction = [
     title: "همه موارد",
   },
   {
-    id: "almas",
+    id: "withdraw",
     title: "برداشت وجه",
   },
   {
-    id: "ofogh",
+    id: "deposit",
     title: "واریز پول",
   },
   {
-    id: "north-road",
+    id: "purchase-project",
     title: "خرید پروژه",
   },
 ];
