@@ -11,7 +11,6 @@ export default function BasicCompanyInformation() {
       />
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-
         <FormInputContext
           name="companyNameFn"
           label="نام شرکت / سازمان (فارسی)"
@@ -32,17 +31,21 @@ export default function BasicCompanyInformation() {
           label="نام خانوادگی مدیر (فارسی)"
         />
 
-        {/* ✅ اصلاح‌شده */}
         <FormInputContext
           name="password"
           label="رمز عبور"
+          type="password"
+          autoComplete="new-password"
+          placeholder="رمز عبور را وارد کنید"
         />
 
         <FormInputContext
           name="confirmPassword"
           label="تکرار رمز عبور"
+          type="password"
+          autoComplete="new-password"
+          placeholder="تکرار رمز عبور"
         />
-
       </div>
     </>
   );

@@ -9,6 +9,7 @@ export default function ContactInformation() {
         icon={<UserRoundSearch />}
         title="اطلاعات تماس"
       />
+
       <VerifiedContactFields />
     </>
   );
