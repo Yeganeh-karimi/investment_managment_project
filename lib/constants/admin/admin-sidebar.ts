@@ -36,6 +36,12 @@ export const ADMIN_SIDEBAR = [
     href: "/admin-profit-distribution-management",
     title: "گزارش ها",
     icon: FileChartColumn,
+  }, 
+   {
+    id: "admin-transaction-management",
+    href: "/admin-transaction-management",
+    title: "تراکنش ها",
+    icon: FileChartColumn,
   },
 
    {
