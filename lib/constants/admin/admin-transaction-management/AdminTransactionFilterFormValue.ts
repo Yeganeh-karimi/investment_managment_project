@@ -26,12 +26,12 @@ export const transactionTypes = [
     id: "success",
     title: "موفق",
   },
-   {
-    id: "underReview",
+  {
+    id: "pending",
     title: "در حال بررسی",
   },
-    {
-    id: "unsuccessful",
+  {
+    id: "failed",
     title: "ناموفق",
   },
 ];

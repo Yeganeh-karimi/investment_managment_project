@@ -18,7 +18,6 @@ export default function TransactionPriceRange({
         name="minPrice"
         label="حداقل مبلغ"
         type="number"
-        nuSeparator
         placeholder="حداقل مبلغ"
       />
 
@@ -27,7 +26,6 @@ export default function TransactionPriceRange({
         name="maxPrice"
         label="حداکثر مبلغ"
         type="number"
-        nuSeparator
         placeholder="حداکثر مبلغ"
       />
     </div>

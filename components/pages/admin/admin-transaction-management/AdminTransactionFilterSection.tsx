@@ -33,7 +33,7 @@ export default function AdminTransactionManagement() {
         <Filter className="h-5 w-5 text-primary" />
 
         <h3 className="text-lg font-bold text-text-main">
-          فیلتر گزارش‌ها
+          فیلتر تراکنش ها
         </h3>
       </div>
 
