@@ -61,11 +61,11 @@ export default function FormSelectContext({
             >
               <SelectTrigger
                 className={cn(
-                  "w-full rounded-xl border-2 bg-gray-50 px-4 py-3 text-sm transition-all outline-none",
+                  "w-full rounded-xl border-2 bg-gray-50 px-4 py-3 text-sm transition-all outline-none ",
                   "focus:ring-0 py-5.5",
                   hasError
                     ? "border-red-500 bg-red-50 text-red-900 focus:border-red-500"
-                    : "border-gray-100 text-gray-900 focus:border-primary focus:bg-white hover:border-gray-200",
+                    : "border-gray-200 text-gray-900 focus:border-primary focus:bg-white hover:border-primary",
                   inputStyle,
                 )}
               >
