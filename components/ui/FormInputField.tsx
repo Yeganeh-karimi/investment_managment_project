@@ -64,8 +64,8 @@ function FormInputField<T extends FieldValues>({
               ? ""
               : type === "number" && nuSeparator
                 ? toPersianDigits(
-                    String(field.value).replace(/\B(?=(\d{3})+(?!\d))/g, ","),
-                  )
+                  String(field.value).replace(/\B(?=(\d{3})+(?!\d))/g, ","),
+                )
                 : String(field.value);
 
           return (
