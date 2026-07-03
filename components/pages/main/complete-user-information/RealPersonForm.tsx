@@ -1,3 +1,5 @@
+"use client";
+
 import FormDatePickerField from "@/components/ui/FormDatePickerField";
 import { FormInputField } from "@/components/ui/FormInputField";
 import {
@@ -5,32 +7,38 @@ import {
   realPersonResolver,
 } from "@/lib/validation/real-person.validation";
 import { IdCard } from "lucide-react";
-import { SubmitHandler, useForm } from "react-hook-form";
+import {
+  FormProvider,
+  SubmitHandler,
+  useForm,
+} from "react-hook-form";
 import CompleteInformationCustomTitle from "../../../ui/CompleteInformationCustomTitle";
 import CompleteInformationFooter from "../../../ui/CompleteInformationFooter";
 import AuthenticationStatus from "./AuthenticationStatus";
 import ContactInformation from "./ContactInformation";
-
+import FormInputContext from "@/components/ui/FormInputContext";
 export default function RealPersonForm() {
-  const { control, handleSubmit, formState, reset } =
-    useForm<RealPersonFormValues>({
-      resolver: realPersonResolver,
-      mode: "onTouched",
-      defaultValues: {
-        firstName: "",
-        lastName: "",
-        nationalityCode: "",
-        dateOfBirth: "",
-      },
-    });
+  const methods = useForm<RealPersonFormValues>({
+    resolver: realPersonResolver,
+    mode: "onTouched",
+    defaultValues: {
+      firstName: "",
+      lastName: "",
+      nationalityCode: "",
+      dateOfBirth: "",
+      email: "",
+      password: "",
+      confirmPassword: "",
+    },
+  });
 
   const onSubmit: SubmitHandler<RealPersonFormValues> = (data) => {
     console.log(data);
-    reset();
+    methods.reset();
   };
 
   return (
-    <>
+    <FormProvider {...methods}>
       <CompleteInformationCustomTitle
         icon={<IdCard />}
         title="اطلاعات هویتی (حقیقی)"
@@ -38,35 +46,66 @@ export default function RealPersonForm() {
 
       <form
         id="real-person-form"
-        onSubmit={handleSubmit(onSubmit)}
-        className="grid grid-cols-1 md:grid-cols-2 gap-6"
+        onSubmit={methods.handleSubmit(onSubmit)}
+        className="flex flex-col gap-6"
       >
-        <FormInputField control={control} name="firstName" label="نام" />
-        <FormInputField
-          control={control}
-          name="lastName"
-          label="نام خانوادگی"
-        />
-        <FormInputField
-          control={control}
-          name="nationalityCode"
-          label="کد ملی"
-        />
-        <FormDatePickerField
-          control={control}
-          name="dateOfBirth"
-          label="تاریخ تولد"
-          placeholder="13xx/xx/xx"
-        />
-      </form>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <FormInputField
+            control={methods.control}
+            name="firstName"
+            label="نام"
+          />
 
-      <ContactInformation />
-      <AuthenticationStatus />
+          <FormInputField
+            control={methods.control}
+            name="lastName"
+            label="نام خانوادگی"
+          />
+
+          <FormInputField
+            control={methods.control}
+            name="nationalityCode"
+            label="کد ملی"
+          />
+
+          <FormDatePickerField
+            control={methods.control}
+            name="dateOfBirth"
+            label="تاریخ تولد"
+            placeholder="13xx/xx/xx"
+          />
+        </div>
+
+        <ContactInformation />
+
+        <CompleteInformationCustomTitle
+          title="تنظیم رمز عبور"
+          icon={<IdCard />}
+        />
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <FormInputContext
+            name="password"
+            label="رمز عبور"
+            type="password"
+            autoComplete="new-password"
+          />
+
+          <FormInputContext
+            name="confirmPassword"
+            label="تکرار رمز عبور"
+            type="password"
+            autoComplete="new-password"
+          />
+        </div>
+
+        <AuthenticationStatus />
+      </form>
 
       <CompleteInformationFooter
         formId="real-person-form"
-        isSubmitting={formState.isSubmitting}
+        isSubmitting={methods.formState.isSubmitting}
       />
-    </>
+    </FormProvider>
   );
 }

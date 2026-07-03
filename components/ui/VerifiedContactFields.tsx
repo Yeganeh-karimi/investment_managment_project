@@ -1,4 +1,5 @@
 import React from "react";
+import FormInputContext from "./FormInputContext";
 import { VerifiedField } from "../pages/main/complete-user-information/VerifiedField";
 
 interface ContactField {
@@ -19,34 +20,38 @@ const defaultFields: ContactField[] = [
     value: "0912 345 6789",
     type: "tel",
   },
-  {
-    label: "ایمیل",
-    value: "user@example.com",
-    type: "email",
-  },
 ];
 
-export const VerifiedContactFields: React.FC<VerifiedContactFieldsProps> = ({
+export const VerifiedContactFields: React.FC<
+  VerifiedContactFieldsProps
+> = ({
   fields = defaultFields,
   heading = "اطلاعات تماس تایید شده",
 }) => {
-  return (
-    <section
-      className="grid grid-cols-1 md:grid-cols-2 gap-6 bg-[#f8f9fc] p-6 rounded-xl border border-dashed border-gray-200"
-      aria-labelledby="verified-contact-heading"
-    >
-      <h2 id="verified-contact-heading" className="sr-only">
-        {heading}
-      </h2>
-      {fields.map((field, index) => (
+    return (
+      <section
+        className="grid grid-cols-1 md:grid-cols-2 gap-6 bg-[#f8f9fc] p-6 rounded-xl border border-dashed border-gray-200"
+        aria-labelledby="verified-contact-heading"
+      >
+        <h2 id="verified-contact-heading" className="sr-only">
+          {heading}
+        </h2>
+
+        {/* موبایل تایید شده */}
         <VerifiedField
-          key={`${field.label}-${index}`}
-          label={field.label}
-          value={field.value}
-          type={field.type}
-          badgeText={field.badgeText}
+          label={fields[0].label}
+          value={fields[0].value}
+          type="tel"
         />
-      ))}
-    </section>
-  );
-};
+
+        {/* ایمیل قابل ویرایش */}
+        <FormInputContext
+          name="email"
+          label="ایمیل"
+          type="email"
+          placeholder="example@email.com"
+          autoComplete="email"
+        />
+      </section>
+    );
+  };
