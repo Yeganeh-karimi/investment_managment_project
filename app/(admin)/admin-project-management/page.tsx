@@ -12,7 +12,7 @@ export default  function Page(){
       <AdminProjectManagementHeader />
       <AdminProjectManagementFilter />
       <AdminProjectTable
-     
+
       />
     </Container>
   );

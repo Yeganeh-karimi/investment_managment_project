@@ -60,7 +60,8 @@ export default function ProfitReportTable() {
       data={fakeData}
       columns={columns}
       title=""
-      
+      enablePagination
+      itemsPerPage={1}
     />
   );
 }
