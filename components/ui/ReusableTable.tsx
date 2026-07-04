@@ -6,7 +6,7 @@ import { TableFilterDialog } from './TableFilter';
 import { TableSortButton } from "./TableSortButton";
 import { TablePagination } from './TablePagination';
 import { useTableFilters } from '@/lib/hooks/useTableFilter';
-
+import { useTableQuery } from '@/lib/hooks/useTableQuery';
 export type Column<T> = {
   header: string
   accessor: keyof T | ((row: T) => React.ReactNode)
@@ -53,9 +53,10 @@ export function ReusableTable<T extends Record<string, unknown>>({
 }: ReusableTableProps<T>) {
   
   const [filterDialogOpen, setFilterDialogOpen] = useState(false);
-  const [internalCurrentPage, setInternalCurrentPage] = useState(1);
-  
-  const currentPage = externalCurrentPage !== undefined ? externalCurrentPage : internalCurrentPage;
+  const { getQuery, setQuery } = useTableQuery();
+  const currentPage =
+  externalCurrentPage ??
+  Number(getQuery("page", "1"));
   
   const {
     sortedData,
@@ -79,19 +80,28 @@ export function ReusableTable<T extends Record<string, unknown>>({
   const paginatedData = getPaginatedData();
   const totalPages = Math.ceil(sortedData.length / itemsPerPage);
   
-  const setCurrentPage = (page: number): void => {
-    if (onPageChange) {
-      onPageChange(page);
-    } else {
-      setInternalCurrentPage(page);
-    }
-  };
+  const setCurrentPage = (page: number) => {
+  setQuery("page", page);
+  onPageChange?.(page);
+};
   
-  useEffect(() => {
-    if (enablePagination && currentPage !== 1) {
-      setCurrentPage(1);
-    }
-  }, [sortedData.length, enablePagination]);
+ useEffect(() => {
+  if (!enablePagination) return;
+
+  const totalPages = Math.max(
+    1,
+    Math.ceil(sortedData.length / itemsPerPage)
+  );
+
+  if (currentPage > totalPages) {
+    setCurrentPage(1);
+  }
+}, [
+  sortedData.length,
+  currentPage,
+  enablePagination,
+  itemsPerPage,
+]);
 
   const handleSortClick = (): void => {
     const firstSortableColumn = columns.find(col => typeof col.accessor === 'string');

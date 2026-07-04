@@ -45,9 +45,9 @@ export default function InvestProjectsPage() {
         columns={INVEST_PROJECT_COLUMNS}
         title="لیست پروژه‌های سرمایه‌گذاری"
         onRowClick={(project) => console.log("clicked", project)}
-        enableFilter={true}
-        enableSort={true}
-        enablePagination={true}
+        enableFilter
+        enableSort
+        enablePagination
         itemsPerPage={4}
       />
     </div>

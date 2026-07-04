@@ -1,8 +1,8 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import {  useMemo } from 'react';
 import { Column } from '@/components/ui/ReusableTable';
-
+import { useTableQuery } from "./useTableQuery";
 
 export type SortConfig<T> = {
   key: keyof T | string;  
@@ -15,32 +15,83 @@ export function useTableFilters<T extends object>(
   data: T[],
   columns: Column<T>[]
 ) {
-  const [sortConfig, setSortConfig] = useState<SortConfig<T>>(null);
-  const [localFilters, setLocalFilters] = useState<Record<string, FilterValue>>({});
+  const { getQuery, setQuery } = useTableQuery();
+  const sortKey = getQuery("sort");
+  const sortDirection =
+  (getQuery("order") as "asc" | "desc") ?? "asc";
+  const sortConfig: SortConfig<T> = sortKey
+  ? {
+      key: sortKey,
+      direction: sortDirection,
+    }
+  : null;
+ 
+const localFilters = useMemo(() => {
+  const filters: Record<string, FilterValue> = {};
+
+  columns.forEach((column) => {
+    if (
+      typeof column.accessor === "string" &&
+      column.filterable
+    ) {
+      const value = getQuery(column.accessor);
+
+      if (value) {
+        filters[column.accessor] = value;
+      }
+    }
+  });
+
+  return filters;
+}, [columns, getQuery]);
 
   const handleSort = (key: keyof T | string) => {
-    setSortConfig(prev => {
-      if (prev?.key === key) {
-        return { key, direction: prev.direction === 'asc' ? 'desc' : 'asc' };
-      }
-      return { key, direction: 'asc' };
-    });
-  };
+  if (sortKey === String(key)) {
+    const nextDirection =
+      sortDirection === "asc" ? "desc" : "asc";
 
-  const handleFilterChange = (key: string, value: FilterValue) => {
-    setLocalFilters(prev => ({
-      ...prev,
-      [key]: value,
-    }));
-  };
+    setQuery("sort", String(key));
+    setQuery("order", nextDirection);
+  } else {
+    setQuery("sort", String(key));
+    setQuery("order", "asc");
+  }
+};
+
+  const handleFilterChange = (
+  key: string,
+  value: FilterValue
+) => {
+  if (
+    value === "" ||
+    value === undefined ||
+    value === null
+  ) {
+    setQuery(key, null);
+    return;
+  }
+
+  setQuery(key, String(value));
+};
 
   const applyFilters = () => {
     console.log('Filters applied');
   };
 
   const resetFilters = () => {
-    setLocalFilters({});
-  };
+  columns.forEach((column) => {
+    if (
+      typeof column.accessor === "string" &&
+      column.filterable
+    ) {
+      setQuery(column.accessor, undefined);
+    }
+  });
+
+  setQuery("sort", undefined);
+  setQuery("order", undefined);
+  setQuery("page", undefined);
+};
 
   const activeFiltersCount = Object.keys(localFilters).filter(key => {
     const value = localFilters[key];

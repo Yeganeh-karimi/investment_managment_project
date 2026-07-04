@@ -9,7 +9,7 @@ export default function Page(){
          <AdminSystemActivityFilterManagement />
          <AdminAuditLogTable />
           <AuditLogDetailsCard
-        details={auditLogDetails}
+          details={auditLogDetails}
       />
         </Container>
     )
