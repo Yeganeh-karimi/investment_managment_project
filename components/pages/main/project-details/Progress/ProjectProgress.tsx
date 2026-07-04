@@ -54,7 +54,6 @@ export default function ProjectProgress({
 
         </div>
 
-        {/* Progress */}
 
         <div>
 
@@ -83,7 +82,6 @@ export default function ProjectProgress({
 
         </div>
 
-        {/* Stats */}
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
 

@@ -9,7 +9,6 @@ import { resetPasswordSchema } from "@/lib/validation/auth.validation";
 
 import type { z } from "zod";
 
-// تایپ گرفتن از schema (بهترین روش)
 type ResetPasswordFormValues = z.infer<typeof resetPasswordSchema>;
 
 export default function ResetPasswordForm() {
