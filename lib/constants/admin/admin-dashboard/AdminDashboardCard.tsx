@@ -21,7 +21,7 @@ export const DASHBOARD_CARDS: AdminDashboardCardProps[] = [
     badge: {
       value: "۵٪",
       icon: <TrendingUp />,
-      className: "text-green-600",
+      className: "text-blue-600",
     },
   },
 
@@ -51,7 +51,7 @@ export const DASHBOARD_CARDS: AdminDashboardCardProps[] = [
     badge: {
       value: "۱۲٪",
       icon: <TrendingUp />,
-      className: "text-green-600",
+      className: "text-blue-600",
     },
   },
 
@@ -66,7 +66,7 @@ export const DASHBOARD_CARDS: AdminDashboardCardProps[] = [
     badge: {
       value: "۸٪",
       icon: <TrendingUp />,
-      className: "text-green-600",
+      className: "text-blue-600",
     },
   },
 ];
