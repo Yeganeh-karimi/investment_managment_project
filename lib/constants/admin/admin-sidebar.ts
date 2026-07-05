@@ -1,18 +1,18 @@
 import {
  FolderKanban,
-  HandCoins,
   MessagesSquare,
   Settings,
   BookDashed,
   FileChartColumn,
-  User
+  User,
+  CreditCard
 } from "lucide-react";
 
 
 export const ADMIN_SIDEBAR = [
   {
     id: "dashboard-admin",
-    href: "/",
+    href: "/admin-dashboard",
     title: "داشبورد",
     icon: BookDashed,
   },
@@ -41,7 +41,7 @@ export const ADMIN_SIDEBAR = [
     id: "admin-transaction-management",
     href: "/admin-transaction-management",
     title: "تراکنش ها",
-    icon: FileChartColumn,
+    icon: CreditCard,
   },
 
    {
