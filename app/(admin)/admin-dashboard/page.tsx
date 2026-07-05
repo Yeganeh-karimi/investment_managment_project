@@ -1,8 +1,10 @@
+"use client"
 import AdminDashboardChart from "@/components/pages/admin/admin-dashboard/AdminDashboardChart";
 import DashboardCard from "@/components/pages/admin/admin-dashboard/DashboardCard";
 import Container from "@/components/ui/Container";
 import { DASHBOARD_CARDS } from "@/lib/constants/admin/admin-dashboard/AdminDashboardCard";
 import AdminDashboardAlerts from "@/components/pages/admin/admin-dashboard/AdminDashboardAlerts";
+import AdminDashboardTransactionTable from "@/components/pages/admin/admin-dashboard/AdminRecentTransactionTable";
 export default function Page(){
     return(
         <Container>
@@ -24,6 +26,7 @@ export default function Page(){
       <AdminDashboardAlerts />
     </div>
   </div>
+  <AdminDashboardTransactionTable />
 </Container>
 
     )
