@@ -1,3 +1,5 @@
+"use client"
+import { Suspense } from "react";
 import ProfitReportFilter from "@/components/pages/investment-panel/profit-report/ProfitReportFilter";
 import ProfitReportHeader from "@/components/pages/investment-panel/profit-report/ProfitReportHeader";
 import ProfitReportInformation from "@/components/pages/investment-panel/profit-report/ProfitReportInformation";
@@ -10,7 +12,10 @@ export default function ProfitReport() {
       <ProfitReportHeader />
       <ProfitReportInformation />
       <ProfitReportFilter />
-      <ProfitReportTable />
+       <Suspense fallback={<div>Loading...</div>}>
+        <ProfitReportTable />
+      </Suspense>
+     
     </Container>
   );
 }

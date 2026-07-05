@@ -6,6 +6,7 @@
  import AdminProjectManagementCategoryBadge from "./CategoryBadge"; 
  import AdminProjectManagementActions from "./ProjectActions"; 
 
+
  export default function AdminProjectTable() {
    const columns: Column<AdminProjectManagementRow>[] = [
      { header: "نام پروژه", accessor: "name", }, 
@@ -32,7 +33,7 @@
               data={adminProjectManagementData}
                columns={columns} 
                enablePagination
-                itemsPerPage={2}
+               itemsPerPage={2}
                 />
                );
                }

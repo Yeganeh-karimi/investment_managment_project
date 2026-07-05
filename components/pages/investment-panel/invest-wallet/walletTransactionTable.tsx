@@ -28,9 +28,9 @@ export default function WalletTransactionTable() {
           { header: "وضعیت", accessor: (row) => <ProjectStatus status={row.status} /> },
         ]}
         title="لیست تراکنش ها"
-        enableFilter={false}  
+        enableFilter  
         enableSort 
-        enablePagination={true}
+        enablePagination
         itemsPerPage={2}
       />
     </div>

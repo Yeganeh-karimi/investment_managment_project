@@ -70,7 +70,7 @@ export function TablePagination({
           <PaginationItem>
             <PaginationNext
               href="#"
-              text="قبلی"
+              text="بعدی"
               className={currentPage === totalPages ? "pointer-events-none opacity-50" : ""}
               onClick={(e) => {
                 e.preventDefault();
@@ -107,7 +107,7 @@ export function TablePagination({
           <PaginationItem>
             <PaginationPrevious
               href="#"
-              text="بعدی"
+              text="قبلی"
               className={currentPage === 1 ? "pointer-events-none opacity-50" : ""}
               onClick={(e) => {
                 e.preventDefault();

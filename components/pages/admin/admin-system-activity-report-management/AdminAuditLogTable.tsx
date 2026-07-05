@@ -58,9 +58,8 @@ export default function AdminAuditLogTable() {
       title="تاریخچه فعالیت‌ها"
       data={auditLogData}
       columns={columns}
-      enableFilter
       enablePagination
-      itemsPerPage={10}
+      itemsPerPage={2}
     />
   );
 }
