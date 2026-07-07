@@ -8,11 +8,11 @@ import FinancialInfoCard from "./Sidebar/FinancialInfoCard";
 import InvestmentCard from "./Sidebar/InvestmentCard";
 import SecurityBadges from "./Sidebar/SecurityBadges";
 
-import { ProjectDetails } from "@/lib/types/project-details";
+import { Project } from "@/lib/types/project";
 import DocumentsCard from "./Documents/DocumentCard";
 
 type Props = {
-  project: ProjectDetails;
+  project: Project;
 };
 
 export default function ProjectDetailsPage({

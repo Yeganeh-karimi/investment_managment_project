@@ -1,19 +1,18 @@
 import { TrendingUp, Users, CalendarDays } from "lucide-react";
-
-import { ProjectDetails } from "@/lib/types/project-details";
+import { Project } from "@/lib/types/project";
 
 type Props = {
-  project: ProjectDetails;
+  project: Project;
 };
 
 export default function ProjectProgress({
   project,
 }: Props) {
   const percent =
-    (project.raisedAmount / project.targetAmount) * 100;
+    (project.fundedAmount / project.targetAmount) * 100;
 
   const remaining =
-    project.targetAmount - project.raisedAmount;
+    project.targetAmount - project.fundedAmount;
 
   return (
     <section className="rounded-2xl border border-border bg-white p-8 shadow-sm">
@@ -28,7 +27,7 @@ export default function ProjectProgress({
             </p>
 
             <h2 className="mt-1 text-4xl font-extrabold">
-              {project.raisedAmount.toLocaleString("fa-IR")}
+              {project.fundedAmount.toLocaleString("fa-IR")}
             </h2>
 
             <span className="text-sm text-muted-foreground">
@@ -37,7 +36,6 @@ export default function ProjectProgress({
           </div>
 
           <div className="text-left">
-
             <p className="text-sm text-muted-foreground">
               مبلغ هدف
             </p>
@@ -49,23 +47,19 @@ export default function ProjectProgress({
             <span className="text-sm text-muted-foreground">
               تومان
             </span>
-
           </div>
 
         </div>
 
-
         <div>
 
           <div className="mb-3 h-4 overflow-hidden rounded-full bg-muted">
-
             <div
               className="h-full rounded-full bg-primary transition-all duration-700"
               style={{
                 width: `${percent}%`,
               }}
             />
-
           </div>
 
           <div className="flex items-center justify-between">
@@ -82,11 +76,9 @@ export default function ProjectProgress({
 
         </div>
 
-
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
 
           <div className="rounded-xl border border-border bg-muted/30 p-5 text-center">
-
             <TrendingUp className="mx-auto mb-3 h-6 w-6 text-primary" />
 
             <p className="text-sm text-muted-foreground">
@@ -94,13 +86,11 @@ export default function ProjectProgress({
             </p>
 
             <h3 className="mt-2 text-2xl font-bold">
-              {project.profitPercent.toLocaleString("fa-IR")}٪
+              {project.profit.toLocaleString("fa-IR")}٪
             </h3>
-
           </div>
 
           <div className="rounded-xl border border-border bg-muted/30 p-5 text-center">
-
             <Users className="mx-auto mb-3 h-6 w-6 text-primary" />
 
             <p className="text-sm text-muted-foreground">
@@ -108,13 +98,11 @@ export default function ProjectProgress({
             </p>
 
             <h3 className="mt-2 text-2xl font-bold">
-              {project.investorsCount.toLocaleString("fa-IR")}
+              {project.investors.toLocaleString("fa-IR")}
             </h3>
-
           </div>
 
           <div className="rounded-xl border border-border bg-muted/30 p-5 text-center">
-
             <CalendarDays className="mx-auto mb-3 h-6 w-6 text-primary" />
 
             <p className="text-sm text-muted-foreground">
@@ -124,7 +112,6 @@ export default function ProjectProgress({
             <h3 className="mt-2 text-2xl font-bold">
               {project.remainingDays.toLocaleString("fa-IR")}
             </h3>
-
           </div>
 
         </div>
