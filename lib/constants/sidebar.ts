@@ -13,7 +13,7 @@ import {
 export const SIDEBARE_ITEMS: Sidebar[] = [
   {
     id: 'dashboard-12',
-    href: "/",
+    href: "/invest-dashboard",
     title: "داشبورد",
     icon: BookDashed,
   },
