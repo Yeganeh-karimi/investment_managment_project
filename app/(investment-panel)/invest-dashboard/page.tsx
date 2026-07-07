@@ -1,9 +1,19 @@
 import DashboardCards from "@/components/pages/investment-panel/invest-dashboard/InvestDashboardCardSection"
-
+import Container from "@/components/ui/Container"
+import PortfolioPerformanceChart from "@/components/pages/investment-panel/invest-dashboard/PortfolioPerformanceChart"
+import { portfolioChartData } from "@/lib/constants/invetment-panel/invest-dashboard/portfolioChart"
 export default function Page(){
    return (
-     <main>
-      <DashboardCards />
-     </main>
-     )
-  }
+     <Container>
+       <DashboardCards />
+       <PortfolioPerformanceChart
+       data={portfolioChartData}
+/>  
+     </Container>
+
+
+
+
+)
+
+}

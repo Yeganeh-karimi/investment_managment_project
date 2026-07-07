@@ -8,7 +8,6 @@ export default function DashboardCard({
     unit,
     change,
     status,
-    icon: Icon,
     progress = 70,
     variant = "success",
     className,
@@ -17,11 +16,11 @@ export default function DashboardCard({
         <div
             className={cn(
                 `
-                bg-surface
+                bg-white
                 p-6
                 rounded-2xl
                 border
-                border-border-color
+                border-gray-100
                 shadow-sm
                 hover:shadow-md
                 transition-shadow
@@ -30,29 +29,10 @@ export default function DashboardCard({
                 gap-4
                 relative
                 overflow-hidden
-                group
                 `,
                 className
             )}
         >
-
-            {Icon && (
-                <div
-                    className="
-                    absolute
-                    top-0
-                    left-0
-                    p-4
-                    opacity-10
-                    group-hover:opacity-20
-                    transition-opacity
-                    "
-                >
-                    <Icon size={60} />
-                </div>
-            )}
-
-
             <div
                 className="
                 flex
