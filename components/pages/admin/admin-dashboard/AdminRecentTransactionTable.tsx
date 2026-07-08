@@ -1,6 +1,5 @@
 import { ReusableTable } from "@/components/ui/ReusableTable";
 import { ADMIN_DASHBOARD_TRANSACTION_COLUMNS } from "./AdminDashboardTransactionColumnsTable";
-
 import { ADMIN_DASHBOARD_TRANSACTIONS } from "@/lib/constants/admin/admin-dashboard/AdminDashboardTransactions";
 
 export default function AdminDashboardTransactionTable() {
