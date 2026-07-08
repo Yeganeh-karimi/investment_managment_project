@@ -1,6 +1,5 @@
 import {
  FolderKanban,
-  HandCoins,
   MessagesSquare,
   Settings,
   BookDashed,
@@ -11,7 +10,7 @@ import {
 export const PROJECT_OWNER_SIDEBAR = [
   {
     id: "dashboard-owner",
-    href: "/project-owner-panel",
+    href: "/project-owner-dashboard",
     title: "داشبورد",
     icon: BookDashed,
   },
@@ -23,12 +22,6 @@ export const PROJECT_OWNER_SIDEBAR = [
     icon: FolderKanban,
   },
 
-  {
-    id: "funding-owner",
-    href: "/financing",
-    title: "تامین مالی",
-    icon: HandCoins,
-  },
 
   {
     id: "reports-owner",
