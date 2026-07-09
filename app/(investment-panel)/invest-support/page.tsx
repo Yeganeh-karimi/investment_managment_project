@@ -1,3 +1,5 @@
-export default function Page(){
-    return <h1>this is support page</h1>
+import TicketList from "@/components/pages/investment-panel/ticket-management/TicketList";
+
+export default function Page() {
+  return <TicketList />;
 }
