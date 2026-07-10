@@ -16,7 +16,7 @@ export default function MyProjectsBody() {
     <div>
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 max-w-7xl mx-auto mt-10">
         {currentProjects.map((project) => (
-          <ProjectCard key={project.id} project={project} />
+          <ProjectCard key={project.id} project={project} detailsHref={"project-details"} />
         ))}
       </div>
       

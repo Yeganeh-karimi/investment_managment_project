@@ -1,12 +1,14 @@
 import { Project } from "@/lib/types/project";
 import Image from "next/image";
 import { Target, TrendingUp, Users } from "lucide-react";
+import Link from "next/link";
 
 type Props = {
   project: Project;
+  detailsHref?: string;
 };
 
-export default function ProjectCard({ project }: Props) {
+export default function ProjectCard({ project, detailsHref }: Props) {
   const fundedPercent = (project.fundedAmount / project.targetAmount) * 100;
 
   const formattedTargetAmount =
@@ -94,9 +96,12 @@ export default function ProjectCard({ project }: Props) {
           </div>
         </div>
 
-        <button className="mt-6 w-full rounded-xl bg-primary py-3 font-bold text-white transition-all hover:bg-primary-dark">
-          مشاهده جزئیات
-        </button>
+       <Link
+  href={detailsHref ?? "#"}
+  className="mt-6 block w-full rounded-xl bg-primary py-3 text-center font-bold text-white transition-all hover:bg-primary-dark"
+>
+  مشاهده جزئیات
+</Link>
 
       </div>
     </div>
