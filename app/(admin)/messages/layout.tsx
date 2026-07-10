@@ -2,6 +2,8 @@ import { ReactNode } from "react";
 
 import { MessagesProvider } from "@/lib/providers/MessagesProvider";
 
+import { MobileMessagesLayout } from "@/components/pages/admin/messages/MobileMessagesLayout";
+
 interface Props {
   messageList: ReactNode;
   messageContent: ReactNode;
@@ -13,15 +15,26 @@ export default function MessagesLayout({
 }: Props) {
   return (
     <MessagesProvider>
-      <div className="flex h-full gap-6 overflow-hidden">
-        <div className="w-full lg:w-[420px] shrink-0">
-          {messageList}
+      <>
+        {/* Mobile */}
+        <div className="h-full lg:hidden">
+          <MobileMessagesLayout
+            messageList={messageList}
+            messageContent={messageContent}
+          />
         </div>
 
-        <div className="hidden lg:flex flex-1 min-w-0">
-          {messageContent}
+        {/* Desktop */}
+        <div className="hidden h-full gap-6 overflow-hidden lg:flex">
+          <div className="w-[420px] shrink-0">
+            {messageList}
+          </div>
+
+          <div className="min-w-0 flex-1">
+            {messageContent}
+          </div>
         </div>
-      </div>
+      </>
     </MessagesProvider>
   );
 }

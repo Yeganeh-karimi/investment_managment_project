@@ -1,8 +1,11 @@
 "use client";
 
+import { useRouter } from "next/navigation";
+
 import {
   Archive,
   Trash2,
+  ArrowRight,
 } from "lucide-react";
 
 import { Message } from "@/lib/types/admin/messages/message.types";
@@ -20,6 +23,8 @@ interface Props {
 export function MessageDetailHeader({
   message,
 }: Props) {
+  const router = useRouter();
+
   const {
     archiveMessage,
     deleteMessage,
@@ -27,6 +32,19 @@ export function MessageDetailHeader({
 
   return (
     <div className="border-b border-border p-6">
+      {/* Mobile Back Button */}
+      <div className="mb-4 flex lg:hidden">
+        <button
+          onClick={() =>
+            router.push("/messages")
+          }
+          className="flex items-center gap-2 rounded-xl border border-border px-3 py-2 text-sm font-medium transition hover:bg-gray-50"
+        >
+          <ArrowRight size={16} />
+          بازگشت
+        </button>
+      </div>
+
       <div className="flex justify-between gap-4">
         <div className="flex gap-3">
           <MessageAvatar
@@ -36,7 +54,7 @@ export function MessageDetailHeader({
           />
 
           <div>
-            <h2 className="font-bold text-lg">
+            <h2 className="text-lg font-bold">
               {message.title}
             </h2>
 
@@ -57,7 +75,7 @@ export function MessageDetailHeader({
                 message.id
               )
             }
-            className="rounded-lg border p-2"
+            className="rounded-lg border border-border p-2 transition hover:bg-gray-50"
           >
             <Archive size={18} />
           </button>
@@ -68,7 +86,7 @@ export function MessageDetailHeader({
                 message.id
               )
             }
-            className="rounded-lg border p-2 text-red-500"
+            className="rounded-lg border border-border p-2 text-red-500 transition hover:bg-red-50"
           >
             <Trash2 size={18} />
           </button>
