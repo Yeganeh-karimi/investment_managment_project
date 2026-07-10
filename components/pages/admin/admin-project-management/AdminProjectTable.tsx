@@ -1,13 +1,19 @@
 "use client";
  import { Column, ReusableTable } from "@/components/ui/ReusableTable"; 
- import { adminProjectManagementData } from "@/lib/constants/admin/admin-project-management/AdminProjectTable"; 
+
  import { AdminProjectManagementRow } from "@/lib/types/admin/admin-poject-management/AdminProjectTable"; 
  import AdminProjectManagementStatusBadge from "./StatusBadge"; 
  import AdminProjectManagementCategoryBadge from "./CategoryBadge"; 
  import AdminProjectManagementActions from "./ProjectActions"; 
 
 
- export default function AdminProjectTable() {
+ type Props = {
+  data: AdminProjectManagementRow[];
+};
+
+export default function AdminProjectTable({
+  data,
+}: Props) {
    const columns: Column<AdminProjectManagementRow>[] = [
      { header: "نام پروژه", accessor: "name", }, 
      { header: "مالک", accessor: "owner", },
@@ -30,7 +36,7 @@
              ]; 
              return ( 
              <ReusableTable 
-              data={adminProjectManagementData}
+              data={data}
                columns={columns} 
                enablePagination
                itemsPerPage={2}

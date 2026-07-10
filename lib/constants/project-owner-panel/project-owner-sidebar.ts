@@ -1,7 +1,5 @@
 import {
  FolderKanban,
-  MessagesSquare,
-  Settings,
   BookDashed,
   FileChartColumn
 } from "lucide-react";
@@ -30,17 +28,4 @@ export const PROJECT_OWNER_SIDEBAR = [
     icon: FileChartColumn,
   },
 
-  {
-    id: "messages-owner",
-    href: "/messages",
-    title: "پیام ها",
-    icon: MessagesSquare,
-  },
-
-  {
-    id: "settings-owner",
-    href: "/settings",
-    title: "تنظیمات",
-    icon: Settings,
-  },
 ];
