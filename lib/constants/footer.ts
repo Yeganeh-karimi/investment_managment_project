@@ -47,17 +47,17 @@ export const footerSections: FooterSection[] = [
       {
         id: "privacy",
         label: "حریم خصوصی",
-        href: "/privacy",
+        href: "/",
       },
       {
         id: "terms",
         label: "شرایط استفاده",
-        href: "/terms",
+        href: "/",
       },
       {
         id: "transparency",
         label: "گزارش‌های شفافیت",
-        href: "/transparency",
+        href: "/",
       },
     ],
   },
