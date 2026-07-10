@@ -21,7 +21,9 @@ export default function WalletTransactionTable() {
       <ReusableTable 
         data={TRANSACTIONS_DATA}
         columns={[
-          { header: "تاریخ و زمان", accessor: (row) => `${row.date} ساعت ${row.time}` },
+          { header: "تاریخ و زمان", 
+            cellClassName: "py-4",
+            accessor: (row) => `${row.date} ساعت ${row.time}` },
           { header: "نوع تراکنش", accessor: "type" },
           { header: "شرح تراکنش", accessor: "description" },
           { header: "مبلغ", accessor: (row) => row.amount.toLocaleString() + " تومان" },
