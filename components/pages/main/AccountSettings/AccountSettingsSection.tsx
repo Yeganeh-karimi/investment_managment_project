@@ -21,7 +21,7 @@ export function AccountSettingsSection({
   return (
     <section
       className={cn(
-        "overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm mt-8",
+        "overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm mt-4",
         className
       )}
     >
