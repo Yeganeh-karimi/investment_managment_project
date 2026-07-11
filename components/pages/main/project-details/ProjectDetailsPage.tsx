@@ -8,11 +8,11 @@ import FinancialInfoCard from "./Sidebar/FinancialInfoCard";
 import InvestmentCard from "./Sidebar/InvestmentCard";
 import SecurityBadges from "./Sidebar/SecurityBadges";
 
-import { ProjectDetails } from "@/lib/types/project-details";
+import { Project } from "@/lib/types/project";
 import DocumentsCard from "./Documents/DocumentCard";
 
 type Props = {
-  project: ProjectDetails;
+  project: Project;
 };
 
 export default function ProjectDetailsPage({
@@ -22,8 +22,6 @@ export default function ProjectDetailsPage({
     <section className="mx-auto max-w-7xl px-4 py-8">
 
       <div className="grid gap-8 lg:grid-cols-3">
-
-        {/* Left */}
 
         <div className="space-y-8 lg:col-span-2">
 
@@ -44,8 +42,6 @@ export default function ProjectDetailsPage({
           />
 
         </div>
-
-        {/* Right */}
 
         <aside>
 

@@ -1,7 +1,5 @@
 import Image from "next/image";
-
-import { ProjectDetails } from "@/lib/types/project-details";
-
+import { Project } from "@/lib/types/project";
 const statusConfig = {
   active: {
     label: "در حال تأمین مالی",
@@ -23,7 +21,7 @@ const statusConfig = {
 };
 
 type Props = {
-  project: ProjectDetails;
+  project: Project;
 };
 
 export default function ProjectHero({

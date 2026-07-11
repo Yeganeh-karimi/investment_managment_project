@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-
+import Link from "next/link";
 import { PiggyBank } from "lucide-react";
 
 export default function InvestmentCard() {
@@ -40,31 +40,44 @@ export default function InvestmentCard() {
           با حداقل سرمایه در این پروژه مشارکت کنید.
         </p>
 
-        <Button
+        <Link
+          href="/login"
           className="
-            mt-8
-            w-full
-            bg-white
-            text-primary
-            hover:bg-gray-100
-          "
+    mt-8
+    flex
+    w-full
+    items-center
+    justify-center
+    rounded-xl
+    bg-white
+    px-4
+    py-2
+    text-primary
+    hover:bg-gray-100
+  "
         >
           ورود به حساب کاربری
-        </Button>
-
-        <Button
-          variant="outline"
+        </Link>
+        <Link
+          href="/sign-up"
           className="
-            mt-3
-            w-full
-            border-white
-            bg-transparent
-            text-white
-            hover:bg-white/10
-          "
+    mt-3
+    flex
+    w-full
+    items-center
+    justify-center
+    rounded-xl
+    border
+    border-white
+    bg-transparent
+    px-4
+    py-2
+    text-white
+    hover:bg-white/10
+  "
         >
           ثبت‌نام رایگان
-        </Button>
+        </Link>
 
       </div>
     </section>

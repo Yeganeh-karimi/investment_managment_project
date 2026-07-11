@@ -22,13 +22,6 @@ export default function HeroSection() {
             </p>
           </div>
 
-          <Button
-            variant="outline"
-            className="flex items-center gap-2"
-          >
-            <Download className="h-4 w-4" />
-            دانلود گزارش‌ها
-          </Button>
         </div>
       </div>
     </section>
