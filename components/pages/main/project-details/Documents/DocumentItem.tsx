@@ -5,7 +5,7 @@ import {
   Lock,
 } from "lucide-react";
 
-import { ProjectDocument } from "@/lib/types/project-details";
+import { ProjectDocument } from "@/lib/types/project";
 
 type Props = {
   document: ProjectDocument;

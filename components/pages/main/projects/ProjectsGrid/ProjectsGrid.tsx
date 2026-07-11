@@ -22,7 +22,7 @@ export default function ProjectsGrid({
           text-center
         "
       >
-        <h3 className="font-bold">
+        <h3 className="text-lg font-bold">
           پروژه‌ای پیدا نشد
         </h3>
 
@@ -39,7 +39,7 @@ export default function ProjectsGrid({
         mt-8
         grid
         grid-cols-1
-        gap-6
+        gap-8
         md:grid-cols-2
         xl:grid-cols-3
       "

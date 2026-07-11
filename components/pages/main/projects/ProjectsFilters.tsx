@@ -29,7 +29,7 @@ export default function ProjectsFilters({
 
             <Input
               placeholder="نام پروژه، صنعت یا نماد..."
-              className="pr-10 bg-primary-50 pt-5 pb-5 rounded-xl border-2 border-border"
+              className="pr-10 bg-primary-50  rounded-xl border-2 border-border"
               onChange={(e) =>
                 onFiltersChange({
                   search: e.target.value,

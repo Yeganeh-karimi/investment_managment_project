@@ -1,16 +1,17 @@
 "use client";
 import { useState } from "react";
-import ProjectCard from "../../main/home/featured-projects/ProjectCard";
-import { featuredProjects } from "@/lib/constants/featured-projects.data";
+
+import { mockProjects } from "@/lib/constants/projects/mock-projects";
 import { TablePagination } from "@/components/ui/TablePagination";
+import ProjectCard from "../../main/projects/ProjectsGrid/ProjectCard";
 
 export default function MyProjectsBody() {
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 2;
-  const totalPages = Math.ceil(featuredProjects.length / itemsPerPage);
+  const totalPages = Math.ceil(mockProjects.length / itemsPerPage);
   const startIndex = (currentPage - 1) * itemsPerPage;
   const endIndex = startIndex + itemsPerPage;
-  const currentProjects = featuredProjects.slice(startIndex, endIndex);
+  const currentProjects = mockProjects.slice(startIndex, endIndex);
 
   return (
     <div>
@@ -19,7 +20,7 @@ export default function MyProjectsBody() {
           <ProjectCard key={project.id} project={project} />
         ))}
       </div>
-      
+
       {totalPages > 1 && (
         <TablePagination
           currentPage={currentPage}
