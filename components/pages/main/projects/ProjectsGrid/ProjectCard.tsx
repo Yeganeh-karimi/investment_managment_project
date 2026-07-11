@@ -20,11 +20,15 @@ const statusConfig = {
   },
 };
 
+type Props = {
+  project: Project;
+  detailsHref?: string;
+};
+
 export default function ProjectCard({
   project,
-}: {
-  project: Project;
-}) {
+  detailsHref,
+}: Props) {
   const status = statusConfig[project.status];
 
   const fundedPercent =

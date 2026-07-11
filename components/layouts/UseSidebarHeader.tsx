@@ -44,7 +44,7 @@ export default function UseSidebarHeader() {
                   </div>
                 </div>
               </SidebarMenuButton>
-              <SidebarTrigger className="shrink-0 text-gray-600 hover:text-gray-600" />
+              <SidebarTrigger className="hidden md:flex shrink-0 text-gray-600 hover:text-gray-600" />
             </>
           )}
         </SidebarMenuItem>

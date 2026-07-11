@@ -4,7 +4,6 @@ import {
   Folder,
   WalletCards,
   HelpCircle,
-  Settings,
   BookDashed,
   TrendingUpDown,
   ClipboardClock
@@ -54,12 +53,6 @@ export const SIDEBARE_ITEMS: Sidebar[] = [
     href: '/invest-support',
     title: "پشتیبانی",
     icon: HelpCircle,
-  },
-  {
-    id: 'setting-5',
-    href: '/invest-setting',
-    title: "تنظیمات",
-    icon: Settings,
   },
 ];
 

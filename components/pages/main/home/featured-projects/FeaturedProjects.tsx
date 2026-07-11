@@ -58,6 +58,7 @@ export default function FeaturedProjects() {
             <ProjectCard
               key={project.id}
               project={project}
+             
             />
           ))}
         </div>
