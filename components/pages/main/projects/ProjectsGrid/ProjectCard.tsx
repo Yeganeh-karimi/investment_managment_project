@@ -292,8 +292,7 @@ export default function ProjectCard({
 
         ) : (
 
-          <Link href={`/projects/${project.id}`}>
-
+          <Link href={detailsHref ?? `/projects/${project.id}`}>
             <button
               className="
                 mt-6
