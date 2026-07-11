@@ -16,15 +16,15 @@ export default function TicketFilterSection() {
     <Container>
       <TicketFilterForm />
       <AdminTicketTableSection />
-       <div className="grid grid-cols-12 gap-6 pb-12">
-      <div className="col-span-8">
-        <TicketConversation data={ticketConversationMock} />
-      </div>
+      <div className="grid grid-cols-1 gap-6 pb-12 xl:grid-cols-12">
+  <div className="xl:col-span-8">
+    <TicketConversation data={ticketConversationMock} />
+  </div>
 
-      <div className="col-span-4">
-        <TicketSidebar data={ticketSidebarMock} />
-      </div>
-    </div>
+  <div className="xl:col-span-4">
+    <TicketSidebar data={ticketSidebarMock} />
+  </div>
+</div>
     </Container>
     
   );

@@ -34,7 +34,8 @@ export default function Page() {
         <span aria-hidden="true" className="text-text-light">
           /
         </span>
-        <span className="text-text-main font-bold">ایجاد تیکت جدید</span>
+        <Link href="/create"
+         className="text-text-main font-bold">ایجاد تیکت جدید</Link>
       </nav>
 
       <PanelContentHeader

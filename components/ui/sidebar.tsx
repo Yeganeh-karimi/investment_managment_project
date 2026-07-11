@@ -181,19 +181,22 @@ function Sidebar({
   if (isMobile) {
     return (
       <Sheet open={openMobile} onOpenChange={setOpenMobile} {...props}>
-        <SheetContent
-          dir={dir}
-          data-sidebar="sidebar"
-          data-slot="sidebar"
-          data-mobile="true"
-          className="w-(--sidebar-width)
-p-0
-border-l
-border-gray-200
-bg-white
-text-gray-900
-shadow-lg
-[&>button]:hidden"
+<SheetContent
+  dir={dir}
+  data-sidebar="sidebar"
+  data-slot="sidebar"
+  data-mobile="true"
+  showCloseButton
+  className="
+    w-(--sidebar-width)
+    p-0
+    border-l
+    border-gray-200
+    bg-white
+    text-gray-900
+    shadow-lg
+  "
+
           style={
             {
               "--sidebar-width": SIDEBAR_WIDTH_MOBILE,
