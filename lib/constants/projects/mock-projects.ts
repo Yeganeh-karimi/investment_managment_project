@@ -18,7 +18,7 @@ export const mockProjects: Project[] = [
 
   category: "صنعتی",
 
-  image: "/images/img-1.jpg",
+  image: "/images/img-1.png",
 
   status: "active",
 
@@ -82,7 +82,7 @@ export const mockProjects: Project[] = [
 
   category: "انرژی",
 
-  image: "/images/img-1.jpg",
+  image: "/images/img-1.png",
 
   status: "funded",
 
@@ -146,7 +146,7 @@ export const mockProjects: Project[] = [
 
   category: "فناوری",
 
-  image: "/images/img-1.jpg",
+  image: "/images/img-1.png",
 
   status: "closed",
 
@@ -210,7 +210,7 @@ export const mockProjects: Project[] = [
 
   category: "محیط زیست",
 
-  image: "/images/img-1.jpg",
+  image: "/images/img-1.png",
 
   status: "active",
 

@@ -7,7 +7,7 @@ export default function ApproachImage() {
       <div className="relative aspect-video overflow-hidden rounded-xl">
 
         <Image
-          src="/images/img-1.jpg "
+          src="/images/img-1.png "
           alt="Dashboard"
           fill
           className="object-cover grayscale transition-all duration-700 hover:grayscale-0"
