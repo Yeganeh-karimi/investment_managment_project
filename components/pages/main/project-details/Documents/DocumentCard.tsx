@@ -1,8 +1,5 @@
 import { FolderOpen } from "lucide-react";
-
-import {
-  ProjectDocument,
-} from "@/lib/types/project-details";
+import { ProjectDocument } from "@/lib/types/project";
 
 import DocumentItem from "./DocumentItem";
 

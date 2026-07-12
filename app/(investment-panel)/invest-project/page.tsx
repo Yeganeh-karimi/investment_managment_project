@@ -3,10 +3,10 @@ import { ReusableTable } from "@/components/ui/ReusableTable"
 import { INVEST_PROJECT_PAGE_TABLES } from "@/lib/constants/InvestProjectPageTable"
 import { INVEST_PROJECT_COLUMNS } from "@/components/pages/investment-panel/invest-project/investProjectTable"
 import PanelContentHeader from "@/components/ui/PanelContentHeader"
-import { Button } from "@/components/ui/button"
 import { Plus } from "lucide-react"
 import { INVEST_CARD } from '@/lib/constants/card';
 import Card from "@/components/ui/Card"
+import Link from "next/link"
 
 
 export default function InvestProjectsPage() {
@@ -17,10 +17,10 @@ export default function InvestProjectsPage() {
           title="پروژه‌های سرمایه‌گذاری"
           description="لیست پروژه‌های سرمایه‌گذاری شده با نمای کلی عملکرد"
         />
-        <Button variant="default" size={"lg"} className="flex items-center text-gray-50 gap-2 sm:w-auto">
-          <Plus className="h-4 w-4" /> 
+        <Link href="/create-project"  className="flex bg-primary items-center text-gray-50 gap-2 sm:w-auto p-2 rounded-md">
+          <Plus className="h-4 w-4 text-white" color="white" /> 
           افزودن پروژه جدید 
-        </Button>
+        </Link>
       </div>
       
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">

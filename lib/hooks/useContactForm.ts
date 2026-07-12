@@ -12,7 +12,6 @@ export function useContactForm() {
     try {
       console.log("FORM DATA:", data);
 
-      // فعلاً mock — بعداً API وصل می‌کنیم
       await new Promise((res) => setTimeout(res, 1000));
 
       alert("پیام با موفقیت ارسال شد");

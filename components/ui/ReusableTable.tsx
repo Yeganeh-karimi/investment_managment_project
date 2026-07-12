@@ -104,7 +104,7 @@ export function ReusableTable<T extends Record<string, unknown>>({
 
   return (
     <div className="bg-white border border-gray-100 rounded-xl shadow-sm overflow-hidden">
-      <div className="px-6 py-5 border-b border-gray-50 flex flex-wrap gap-4 items-center justify-between">
+      <div className="px-6 py-5 border-b border-b-gray-50 flex flex-wrap gap-4 items-center justify-between">
        {title && <h3 className="text-lg font-bold text-galaxy-blue">{title}</h3>}
         
         <div className="flex gap-2">

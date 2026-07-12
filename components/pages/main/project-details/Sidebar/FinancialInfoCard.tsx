@@ -1,7 +1,8 @@
-import { ProjectDetails } from "@/lib/types/project-details";
+import { Project } from "@/lib/types/project";
+
 
 type Props = {
-  project: ProjectDetails;
+  project: Project;
 };
 
 export default function FinancialInfoCard({

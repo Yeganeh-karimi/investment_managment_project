@@ -1,6 +1,6 @@
 import CompleteInformationCustomTitle from "@/components/ui/CompleteInformationCustomTitle";
 import FormInputContext from "@/components/ui/FormInputContext";
-import { Building } from "lucide-react";
+import { Building, LockKeyhole } from "lucide-react";
 
 export default function BasicCompanyInformation() {
   return (
@@ -11,6 +11,7 @@ export default function BasicCompanyInformation() {
       />
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+
         <FormInputContext
           name="companyNameFn"
           label="نام شرکت / سازمان (فارسی)"
@@ -31,12 +32,22 @@ export default function BasicCompanyInformation() {
           label="نام خانوادگی مدیر (فارسی)"
         />
 
+      </div>
+
+      <CompleteInformationCustomTitle
+        title="تنظیم رمز عبور"
+        icon={<LockKeyhole />}
+      />
+
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+
         <FormInputContext
           name="password"
           label="رمز عبور"
           type="password"
           autoComplete="new-password"
-          placeholder="رمز عبور را وارد کنید"
+
         />
 
         <FormInputContext
@@ -44,8 +55,9 @@ export default function BasicCompanyInformation() {
           label="تکرار رمز عبور"
           type="password"
           autoComplete="new-password"
-          placeholder="تکرار رمز عبور"
+
         />
+
       </div>
     </>
   );

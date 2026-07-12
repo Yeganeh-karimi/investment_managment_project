@@ -43,7 +43,6 @@ export default function RealPersonForm() {
         icon={<IdCard />}
         title="اطلاعات هویتی (حقیقی)"
       />
-
       <form
         id="real-person-form"
         onSubmit={methods.handleSubmit(onSubmit)}
@@ -76,14 +75,15 @@ export default function RealPersonForm() {
           />
         </div>
 
-        <ContactInformation />
 
         <CompleteInformationCustomTitle
           title="تنظیم رمز عبور"
           icon={<IdCard />}
         />
 
+
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+
           <FormInputContext
             name="password"
             label="رمز عبور"
@@ -97,9 +97,15 @@ export default function RealPersonForm() {
             type="password"
             autoComplete="new-password"
           />
+
         </div>
 
+
+        <ContactInformation />
+
+
         <AuthenticationStatus />
+
       </form>
 
       <CompleteInformationFooter

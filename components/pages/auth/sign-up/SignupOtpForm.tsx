@@ -1,6 +1,7 @@
 "use client";
 
 import { useForm, Controller } from "react-hook-form";
+import { useRouter } from "next/navigation";
 import { ArrowRight, ShieldCheck } from "lucide-react";
 
 import {
@@ -20,6 +21,8 @@ export default function SignupOtpForm({
   mobile,
   onBack,
 }: SignupOtpFormProps) {
+  const router = useRouter();
+
   const {
     control,
     handleSubmit,
@@ -32,6 +35,8 @@ export default function SignupOtpForm({
 
   const onSubmit = (data: OtpFormValues) => {
     console.log(data);
+
+    router.push("/complete-user-information");
   };
 
   return (
@@ -51,7 +56,6 @@ export default function SignupOtpForm({
       </div>
 
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
-
         <Controller
           name="otp"
           control={control}
@@ -88,7 +92,7 @@ export default function SignupOtpForm({
 
         <button
           type="submit"
-          className="h-12 w-full rounded-lg bg-primary text-white font-bold"
+          className="h-12 w-full rounded-lg bg-primary font-bold text-white transition-colors hover:bg-primary-dark"
         >
           تایید و ادامه
         </button>
