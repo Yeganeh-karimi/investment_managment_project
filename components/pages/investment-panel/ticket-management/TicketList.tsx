@@ -1,19 +1,20 @@
 "use client";
 
-import { useMemo } from "react";
-import { FormProvider, useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Plus, RotateCcw } from "lucide-react";
+import { useMemo } from "react";
+import { FormProvider, useForm, useWatch } from "react-hook-form";
 
 import { FormInputField } from "@/components/ui/FormInputField";
 import { FormScrollableSelectField } from "@/components/ui/FormScrollableSelectField";
 
-import { Ticket } from "@/lib/types/investment-panel/ticket-management/Ticket";
 import { ticketData } from "@/lib/constants/investment-panel/ticket-management/TicketData";
+import { Ticket } from "@/lib/types/investment-panel/ticket-management/Ticket";
 import {
   ticketFilterSchema,
   type TicketFilterValues,
 } from "@/lib/validation/investment-panel/ticket-management/ticketFilterSchema";
+import Link from "next/link";
 import TicketTable from "./TicketTable";
 
 type FilterOption = { value: string; label: string };
@@ -45,9 +46,7 @@ export default function TicketList() {
   const filteredTickets = useMemo<Ticket[]>(() => {
     return ticketData.filter((ticket) => {
       const matchesSearch =
-        !search ||
-        ticket.title.includes(search) ||
-        ticket.id.includes(search);
+        !search || ticket.title.includes(search) || ticket.id.includes(search);
 
       const matchesStatus = status === "all" || ticket.status === status;
 
@@ -66,10 +65,13 @@ export default function TicketList() {
             مدیریت تیکت‌های پشتیبانی و پیگیری سابقه درخواست‌ها
           </p>
         </div>
-        <button className="bg-primary hover:bg-primary-dark text-white h-10 px-6 rounded-lg font-bold text-sm flex items-center gap-2 shadow-lg shadow-primary/30 transition-all active:scale-95 shrink-0">
+        <Link
+          href="/invest-support/create"
+          className="bg-primary hover:bg-primary-dark text-white h-10 px-6 rounded-lg font-bold text-sm flex items-center gap-2 shadow-lg shadow-primary/30 transition-all active:scale-95 shrink-0"
+        >
           <Plus size={20} />
           ایجاد تیکت جدید
-        </button>
+        </Link>
       </div>
 
       <FormProvider {...methods}>

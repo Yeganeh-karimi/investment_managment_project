@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { ArrowRight, Ban, CalendarDays, RefreshCw } from "lucide-react";
+import Link from "next/link";
 
 import { TicketDetail } from "@/lib/types/investment-panel/ticket-management/TicketDetail";
 
