@@ -7,10 +7,20 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "prepare": "husky"
+    "prepare": "husky",
+    "orval": "orval --config ./orval.config.ts",
+    "orval:watch": "orval --config ./orval.config.ts --watch",
+    "orval:admin": "orval --config ./orval.config.ts --project admin",
+    "orval:investment": "orval --config ./orval.config.ts --project investment",
+    "orval:owner": "orval --config ./orval.config.ts --project owner",
+    "orval:auth": "orval --config ./orval.config.ts --project auth",
+    "orval:all": "orval --config ./orval.config.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "3.9.0",
+    "@tanstack/react-query": "^5.101.4",
+    "@tanstack/react-query-devtools": "^5.101.4",
+    "axios": "^1.18.1",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "input-otp": "^1.4.2",
@@ -31,13 +41,17 @@
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
+    "@tanstack/eslint-plugin-query": "^5.101.4",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "dotenv": "^17.4.2",
     "eslint": "^9",
     "eslint-config-next": "16.2.4",
     "husky": "^9.1.7",
     "knip": "^6.23.0",
+    "orval": "^8.23.0",
+    "prettier": "^3.9.6",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

@@ -1,84 +1,75 @@
 
-import type { Metadata } from 'next'
-import localFont from 'next/font/local'
-import './globals.css'
-
-
+import type { Metadata } from "next";
+import localFont from "next/font/local";
+import { QueryProvider } from "@/lib/providers/QueryProvider";
+import "./globals.css";
 
 const vazirFont = localFont({
-
   src: [
     {
-      path: './fonts/Vazirmatn-Thin.woff2',
-      weight: '100',
-      style: 'normal',
+      path: "./fonts/Vazirmatn-Thin.woff2",
+      weight: "100",
+      style: "normal",
     },
     {
-      path: './fonts/Vazirmatn-ExtraLight.woff2',
-      weight: '200',
-      style: 'normal',
+      path: "./fonts/Vazirmatn-ExtraLight.woff2",
+      weight: "200",
+      style: "normal",
     },
     {
-      path: './fonts/Vazirmatn-Light.woff2',
-      weight: '300',
-      style: 'normal',
+      path: "./fonts/Vazirmatn-Light.woff2",
+      weight: "300",
+      style: "normal",
     },
     {
-      path: './fonts/Vazirmatn-Regular.woff2',
-      weight: '400',
-      style: 'normal',
+      path: "./fonts/Vazirmatn-Regular.woff2",
+      weight: "400",
+      style: "normal",
     },
     {
-      path: './fonts/Vazirmatn-Medium.woff2',
-      weight: '500',
-      style: 'normal',
+      path: "./fonts/Vazirmatn-Medium.woff2",
+      weight: "500",
+      style: "normal",
     },
     {
-      path: './fonts/Vazirmatn-SemiBold.woff2',
-      weight: '600',
-      style: 'normal',
+      path: "./fonts/Vazirmatn-SemiBold.woff2",
+      weight: "600",
+      style: "normal",
     },
     {
-      path: './fonts/Vazirmatn-Bold.woff2',
-      weight: '700',
-      style: 'normal',
+      path: "./fonts/Vazirmatn-Bold.woff2",
+      weight: "700",
+      style: "normal",
     },
     {
-      path: './fonts/Vazirmatn-ExtraBold.woff2',
-      weight: '800',
-      style: 'normal',
+      path: "./fonts/Vazirmatn-ExtraBold.woff2",
+      weight: "800",
+      style: "normal",
     },
     {
-      path: './fonts/Vazirmatn-Black.woff2',
-      weight: '900',
-      style: 'normal',
+      path: "./fonts/Vazirmatn-Black.woff2",
+      weight: "900",
+      style: "normal",
     },
   ],
-
-  display: 'swap',
-
-  variable: '--font-vazir',
-
+  display: "swap",
+  variable: "--font-vazir",
   fallback: [
-    'Tahoma',
-    'Segoe UI',
-    'system-ui',
-    '-apple-system',
-    'BlinkMacSystemFont',
-    'sans-serif'
+    "Tahoma",
+    "Segoe UI",
+    "system-ui",
+    "-apple-system",
+    "BlinkMacSystemFont",
+    "sans-serif",
   ],
-
   preload: true,
-
-
-})
+});
 
 export const metadata: Metadata = {
   title: {
     template: "%s | مدیریت سرمایه گذاری",
     default: " مدیریت سرمایه گذاری",
   },
-
   description:
     "این پلتفرم برای مدیریت سرمایه گذاری، تحلیل بازار و بررسی دارایی‌ها طراحی شده است.",
 };
@@ -86,7 +77,7 @@ export const metadata: Metadata = {
 export default function RootLayout({
   children,
 }: {
-  children: React.ReactNode
+  children: React.ReactNode;
 }) {
   return (
     <html
@@ -95,8 +86,8 @@ export default function RootLayout({
       className={`${vazirFont.variable} ${vazirFont.className}`}
     >
       <body>
-        {children}
+        <QueryProvider>{children}</QueryProvider>
       </body>
     </html>
-  )
+  );
 }
