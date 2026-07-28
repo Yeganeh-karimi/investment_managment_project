@@ -5,9 +5,7 @@ type ProjectsGridProps = {
   projects: Project[];
 };
 
-export default function ProjectsGrid({
-  projects,
-}: ProjectsGridProps) {
+export default function ProjectsGrid({ projects }: ProjectsGridProps) {
   if (!projects.length) {
     return (
       <div
@@ -22,9 +20,7 @@ export default function ProjectsGrid({
           text-center
         "
       >
-        <h3 className="text-lg font-bold">
-          پروژه‌ای پیدا نشد
-        </h3>
+        <h3 className="text-lg font-bold">پروژه‌ای پیدا نشد</h3>
 
         <p className="mt-2 text-sm text-muted-foreground">
           فیلترهای انتخابی خود را تغییر دهید.
@@ -45,10 +41,7 @@ export default function ProjectsGrid({
       "
     >
       {projects.map((project) => (
-        <ProjectCard
-          key={project.id}
-          project={project}
-        />
+        <ProjectCard key={project.id} project={project} />
       ))}
     </section>
   );

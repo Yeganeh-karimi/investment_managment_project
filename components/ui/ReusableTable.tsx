@@ -86,12 +86,14 @@ export function ReusableTable<T extends Record<string, unknown>>({
       setInternalCurrentPage(page);
     }
   };
-  
-  useEffect(() => {
-    if (enablePagination && currentPage !== 1) {
-      setCurrentPage(1);
-    }
-  }, [sortedData.length, enablePagination]);
+ useEffect(() => {
+  if (!enablePagination) return;
+
+  // فقط وقتی جدول خودش صفحه را مدیریت می‌کند
+  if (externalCurrentPage === undefined && currentPage !== 1) {
+    setInternalCurrentPage(1);
+  }
+}, [sortedData.length, enablePagination, externalCurrentPage, currentPage]);
 
   const handleSortClick = (): void => {
     const firstSortableColumn = columns.find(col => typeof col.accessor === 'string');

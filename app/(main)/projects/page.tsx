@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 
 import HeroSection from "@/components/pages/main/projects/HeroSection";
 import ProjectsFilters from "@/components/pages/main/projects/ProjectsFilters";
@@ -10,28 +10,21 @@ import ProjectsPagination from "@/components/pages/main/projects/ProjectsGrid/Pr
 import ProjectsToolbar from "@/components/pages/main/projects/ProjectsGrid/ProjectsToolbar";
 import { ProjectFilters } from "@/lib/types/project-filters";
 import { mockProjects } from "@/lib/constants/projects/mock-projects";
-
-type Filters = {
-  search: string;
-  industry: string;
-  status: string;
-
-  minCapital: number | null;
-  maxCapital: number | null;
-
-  profitPercent: number | null;
-};
+import { useQueryParams } from "@/lib/hooks/useQueryParams";
 
 export default function ProjectsPage() {
+  const { getAll, set, clear } = useQueryParams<ProjectFilters>();
+  const queryFilters = getAll();
 
-  const [filters, setFilters] = useState<ProjectFilters>({
+  const filters = {
     search: "",
     industry: "",
     status: "",
     minCapital: null,
     maxCapital: null,
     profitPercent: null,
-  });
+    ...queryFilters,
+  };
 
   const filteredProjects = useMemo(() => {
     return mockProjects.filter((project) => {
@@ -41,12 +34,9 @@ export default function ProjectsPage() {
         project.symbol.includes(filters.search);
 
       const industryMatch =
-        !filters.industry ||
-        project.industry === filters.industry;
+        !filters.industry || project.industry === filters.industry;
 
-      const statusMatch =
-        !filters.status ||
-        project.status === filters.status;
+      const statusMatch = !filters.status || project.status === filters.status;
 
       const minCapitalMatch =
         filters.minCapital === null ||
@@ -76,22 +66,11 @@ export default function ProjectsPage() {
       <HeroSection />
 
       <section className="mx-auto max-w-7xl px-4 py-8">
-        <ProjectsFilters
-          onFiltersChange={(newFilters) =>
-            setFilters((prev) => ({
-              ...prev,
-              ...newFilters,
-            }))
-          }
-        />
+        <ProjectsFilters />
 
-        <ProjectsToolbar
-          count={filteredProjects.length}
-        />
+        <ProjectsToolbar count={filteredProjects.length} />
 
-        <ProjectsGrid
-          projects={filteredProjects}
-        />
+        <ProjectsGrid projects={filteredProjects} />
 
         <ProjectsPagination />
       </section>
