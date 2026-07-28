@@ -6,27 +6,27 @@ import { profitHistory, profitSupervisors } from "@/lib/constants/admin/admin-pr
 import ProfitHistoryTimeline from "@/components/pages/admin/admin-profit-management/ProfitHistoryTimeline";
 import ProfitSecurityCard from "@/components/pages/admin/admin-profit-management/ProfitSecurityCard";
 import AdminProfitManagementHeader from "@/components/pages/admin/admin-profit-management/AdminProfitManagementHeader";
-export default function Page(){
-    return(
-      <Container>
-        <AdminProfitManagementHeader />
-           <div className="mb-8 grid grid-cols-1 gap-6 md:grid-cols-3">
-         {profitSummaryCards.map((card) => (
-         <AdminProfitSummaryCards
-          key={card.title}
-          card={card}
+export default function Page() {
+  return (
+    <Container>
+      <AdminProfitManagementHeader />
+      <div className="mb-8 grid grid-cols-1 gap-6 md:grid-cols-3">
+        {profitSummaryCards.map((card) => (
+          <AdminProfitSummaryCards
+            key={card.title}
+            card={card}
+          />
+        ))}
+      </div>
+      <AdminProfitTable />
+      <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-2">
+        <ProfitHistoryTimeline
+          items={profitHistory}
         />
-      ))}
-    </div>
-     <AdminProfitTable />
-     <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-2">
-           <ProfitHistoryTimeline
-             items={profitHistory}
-           />
-           <ProfitSecurityCard
-             supervisors={profitSupervisors}
-           />
-         </div>
-      </Container>
-    )
+        <ProfitSecurityCard
+          supervisors={profitSupervisors}
+        />
+      </div>
+    </Container>
+  )
 }
