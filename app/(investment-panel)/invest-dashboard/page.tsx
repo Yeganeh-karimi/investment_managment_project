@@ -6,12 +6,12 @@ import { portfolioChartData } from "@/lib/constants/invetment-panel/invest-dashb
 import InvestDashboardTable from "@/components/pages/investment-panel/invest-dashboard/InvestDashboardTable"
 
 
-export default function Page(){
+export default function Page() {
    return (
       <Container>
          <DashboardCards />
          <PortfolioPerformanceChart
-         data={portfolioChartData} />
+            data={portfolioChartData} />
          <InvestDashboardTable />
       </Container>
    )

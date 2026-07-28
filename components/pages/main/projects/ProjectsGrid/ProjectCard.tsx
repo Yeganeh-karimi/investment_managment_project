@@ -114,26 +114,21 @@ export default function ProjectCard({
 
       <div className="p-6">
 
-        {/* Title */}
         <h3 className="text-xl font-bold text-text-main">
           {project.title}
         </h3>
 
 
-        {/* Industry */}
         <p className="mt-1 text-xs text-muted-foreground">
           {project.industry}
         </p>
 
-
-        {/* Description */}
         <p className="mt-3 text-sm text-gray-500 line-clamp-2">
           {project.description}
         </p>
 
 
 
-        {/* Extra Info */}
         <div className="mt-4 flex items-center justify-between">
 
           <span
@@ -160,7 +155,6 @@ export default function ProjectCard({
 
 
 
-        {/* Stats */}
         <div className="mt-7 flex items-center text-sm text-text-muted">
 
 
@@ -232,7 +226,6 @@ export default function ProjectCard({
 
 
 
-        {/* Progress */}
         <div className="mt-6">
 
           <div className="mb-2 flex items-center justify-between">
