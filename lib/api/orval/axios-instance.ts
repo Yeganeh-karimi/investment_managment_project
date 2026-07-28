@@ -29,7 +29,6 @@ axiosInstance.interceptors.request.use(
   },
   (error) => Promise.reject(error),
 );
-
 axiosInstance.interceptors.response.use(
   (response: AxiosResponse) => response,
   (error: AxiosError) => {
@@ -43,29 +42,79 @@ axiosInstance.interceptors.response.use(
   },
 );
 
-export type OrvalMutatorConfig<T = unknown> = {
-  url: string;
-  method: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
-  headers?: Record<string, string>;
-  data?: T;
-  params?: Record<string, unknown>;
-  signal?: AbortSignal;
-};
+const dedupCache = new Map<string, Promise<unknown>>();
+const MAX_DEDUP_ENTRIES = 100;
+
+function lastResortEvict(): void {
+  if (dedupCache.size < MAX_DEDUP_ENTRIES) return;
+  const key = dedupCache.keys().next().value;
+  if (key !== undefined) {
+    dedupCache.delete(key);
+  }
+}
+
+function readAuthToken(): string | undefined {
+  if (typeof window !== "undefined") {
+    const raw = localStorage.getItem(TOKEN_KEY);
+    if (raw) {
+      return raw.startsWith("Bearer ") ? raw : `Bearer ${raw}`;
+    }
+  }
+  return undefined;
+}
+
+const SAFE_READ_METHODS = new Set(["GET", "HEAD"]);
 
 export async function customMutator<T>(
-  config: OrvalMutatorConfig,
+  url: string,
+  options?: {
+    method?: string;
+    headers?: Record<string, string>;
+    body?: unknown;
+    signal?: AbortSignal;
+  },
 ): Promise<T> {
-  const axiosConfig: AxiosRequestConfig = {
-    url: config.url,
-    method: config.method,
-    headers: config.headers,
-    data: config.data,
-    params: config.params,
-    signal: config.signal,
+  const method = (options?.method ?? "GET").toUpperCase();
+
+  if (!SAFE_READ_METHODS.has(method)) {
+    const config: AxiosRequestConfig = {
+      url,
+      method: method as AxiosRequestConfig["method"],
+      headers: options?.headers,
+      data: options?.body,
+      signal: options?.signal,
+    };
+    return axiosInstance.request<T>(config).then((r) => r.data);
+  }
+
+  const authHeader = options?.headers?.Authorization ?? readAuthToken() ?? "";
+  const cacheKey = `${method}:${url}:${authHeader}`;
+
+  const existing = dedupCache.get(cacheKey);
+  if (existing) {
+    return existing as Promise<T>;
+  }
+
+  lastResortEvict();
+
+  const config: AxiosRequestConfig = {
+    url,
+    method: method as AxiosRequestConfig["method"],
+    headers: options?.headers,
+    data: options?.body,
+    signal: options?.signal,
   };
 
-  const response = await axiosInstance.request<T>(axiosConfig);
-  return response.data;
+  const promise = axiosInstance.request<T>(config).then((r) => r.data);
+
+  dedupCache.set(cacheKey, promise);
+
+  promise.then(
+    () => setTimeout(() => dedupCache.delete(cacheKey), 1_000),
+    () => dedupCache.delete(cacheKey),
+  );
+
+  return promise;
 }
 
 export default axiosInstance;

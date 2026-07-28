@@ -12,71 +12,69 @@ if (!apiSpecUrl) {
   );
 }
 
-const mutator = {
-  path: "./lib/api/orval/axios-instance.ts",
-  name: "customMutator",
-};
-
-const outputBase = {
-  client: "react-query" as const,
-  mode: "tags-split" as const,
-  mock: false,
-  prettier: true,
-  override: {
-    mutator,
-    query: {
-      useQuery: true,
-      useSuspenseQuery: false,
-      useInfinite: false,
-      useInfiniteQueryParam: "page",
-    },
-  },
-};
-
 export default defineConfig({
-  admin: {
+  api: {
     input: { target: apiSpecUrl },
     output: {
-      ...outputBase,
-      target: "./lib/api/generated/admin",
-      schemas: "./lib/api/generated/admin/models",
+      target: "./lib/api/generated",
       client: "react-query",
+      mode: "tags-split",
+      mock: false,
+      schemas: {
+        path: "./lib/api/generated/schemas",
+        type: "typescript",
+        splitByTags: true,
+      },
+      tagsSplitDeduplication: true,
+      override: {
+        mutator: {
+          path: "./lib/api/orval/axios-instance.ts",
+          name: "customMutator",
+        },
+        query: {
+          useQuery: true,
+          useSuspenseQuery: false,
+          useInfinite: false,
+          useInfiniteQueryParam: "page",
+        },
+      },
     },
     hooks: {
       afterAllFilesWrite: "pnpm exec prettier --write --ignore-unknown",
     },
   },
-  investment: {
+  zod: {
     input: { target: apiSpecUrl },
     output: {
-      ...outputBase,
-      target: "./lib/api/generated/investment",
-      schemas: "./lib/api/generated/investment/models",
-      client: "react-query",
-    },
-    hooks: {
-      afterAllFilesWrite: "pnpm exec prettier --write --ignore-unknown",
-    },
-  },
-  owner: {
-    input: { target: apiSpecUrl },
-    output: {
-      ...outputBase,
-      target: "./lib/api/generated/owner",
-      schemas: "./lib/api/generated/owner/models",
-      client: "react-query",
-    },
-    hooks: {
-      afterAllFilesWrite: "pnpm exec prettier --write --ignore-unknown",
-    },
-  },
-  auth: {
-    input: { target: apiSpecUrl },
-    output: {
-      ...outputBase,
-      target: "./lib/api/generated/auth",
-      schemas: "./lib/api/generated/auth/models",
-      client: "react-query",
+      target: "./lib/api/generated/zod",
+      client: "zod",
+      mode: "tags-split",
+      mock: false,
+      schemaFileExtension: ".validation.ts",
+      schemas: {
+        path: "./lib/api/generated/zod",
+        type: "zod",
+        splitByTags: true,
+      },
+      override: {
+        zod: {
+          generateReusableSchemas: true,
+          strict: {
+            param: true,
+            query: true,
+            header: true,
+            body: true,
+            response: true,
+          },
+          generate: {
+            param: true,
+            query: true,
+            header: true,
+            body: true,
+            response: true,
+          },
+        },
+      },
     },
     hooks: {
       afterAllFilesWrite: "pnpm exec prettier --write --ignore-unknown",
