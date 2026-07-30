@@ -20,19 +20,24 @@ export function useQueryParams<T extends Record<string, unknown>>() {
     return result;
   };
 
-  const set = (values: Partial<T>) => {
-    const params = new URLSearchParams(searchParams.toString());
+  const setParams = (values: Partial<T>) => {
+  const params = new URLSearchParams(searchParams.toString());
 
-    Object.entries(values).forEach(([key, value]) => {
-      if (value === null || value === undefined || value === "") {
-        params.delete(key);
-      } else {
-        params.set(key, JSON.stringify(value));
-      }
-    });
+  Object.entries(values).forEach(([key, value]) => {
+    if (value === null || value === undefined || value === "") {
+      params.delete(key);
+      return;
+    }
 
-    router.replace(`?${params.toString()}`);
-  };
+    if (typeof value === "string") {
+      params.set(key, value);
+    } else {
+      params.set(key, JSON.stringify(value));
+    }
+  });
+
+  router.replace(`?${params.toString()}`);
+};
 
   const clear = () => {
     router.replace(window.location.pathname);
@@ -42,7 +47,7 @@ export function useQueryParams<T extends Record<string, unknown>>() {
 
   return {
     getAll,
-    set,
+    setParams,
     clear,
   };
 }

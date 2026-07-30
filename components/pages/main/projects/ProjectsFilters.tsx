@@ -6,7 +6,8 @@ import FinancialFiltersSheet from "./FinancialFiltersSheet.tsx";
 import { useQueryParams } from "@/lib/hooks/useQueryParams";
 
 export default function ProjectsFilters() {
-  const { set } = useQueryParams();
+  const { setParams } = useQueryParams();
+
   return (
     <section className="rounded-xl border border-border bg-white p-5 shadow-sm">
       <div className="grid grid-cols-1 gap-4 md:grid-cols-12 md:items-end">
@@ -19,15 +20,19 @@ export default function ProjectsFilters() {
             <Search className="absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-text-muted" />
 
             <Input
-              onChange={(e) => set({ projectName: e.target.value })}
+              onChange={(e) =>
+                setParams({
+                  search: e.target.value,
+                })
+              }
               placeholder="نام پروژه، صنعت یا نماد..."
-              className="pr-10 bg-primary-50  rounded-xl border-2 border-border"
+              className="pr-10 bg-primary-50 rounded-xl border-2 border-border"
             />
           </div>
         </div>
 
         <div className="md:col-span-3 lg:col-span-3">
-          <label className="mb-1.5 block text-xs font-semibold uppercase text-text-muted">
+          <label className="mb-1.5 block text-xs فرمان-semibold uppercase text-text-muted">
             صنعت
           </label>
 
@@ -35,7 +40,11 @@ export default function ProjectsFilters() {
             <Building2 className="absolute right-3 top-1/2 z-10 h-4 w-4 -translate-y-1/2 text-text-muted" />
 
             <select
-              onChange={(e) => set({ industory: e.target.value })}
+              onChange={(e) =>
+                setParams({
+                  industry: e.target.value,
+                })
+              }
               className="h-11 w-full rounded-xl border-2 border-border bg-primary-50 pr-10 pl-4 text-sm focus:border-primary focus:outline-none"
             >
               <option value="">همه صنایع</option>
@@ -52,9 +61,14 @@ export default function ProjectsFilters() {
           </label>
 
           <div className="relative">
-            <BarChart3 className="absolute right-3 top-1/2 z-10 h-4 w-4 -translate-y-1/2 text-text-muted" />
+            <BarChart3 className="absolute right-3 top-1/2 z-10 h-4 وw-4 -translate-y-1/2 text-text-muted" />
+
             <select
-              onChange={(e) => set({ status: e.target.value })}
+              onChange={(e) =>
+                setParams({
+                  status: e.target.value,
+                })
+              }
               className="h-11 w-full rounded-xl border-2 border-border bg-primary-50 pr-10 pl-4 text-sm focus:border-primary focus:outline-none"
             >
               <option value="">همه وضعیت‌ها</option>

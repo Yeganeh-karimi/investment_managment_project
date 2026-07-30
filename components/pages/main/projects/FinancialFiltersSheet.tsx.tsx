@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { useForm } from "react-hook-form";
+
 import {
   Sheet,
   SheetContent,
@@ -36,13 +37,18 @@ export default function FinancialFiltersSheet({ children }: Props) {
   });
 
   const values = watch();
-  const { set } = useQueryParams();
+
+  const { setParams, clear } = useQueryParams();
+
   const onSubmit = (data: FinancialFilters) => {
-    set(data);
+    setParams(data);
     setOpen(false);
   };
 
-  const handleReset = () => reset();
+  const handleReset = () => {
+    reset();
+    clear();
+  };
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
@@ -124,12 +130,14 @@ export default function FinancialFiltersSheet({ children }: Props) {
                   ? Number(values.minCapital).toLocaleString("fa-IR")
                   : "—"}
               </p>
+
               <p>
                 حداکثر سرمایه:{" "}
                 {values.maxCapital
                   ? Number(values.maxCapital).toLocaleString("fa-IR")
                   : "—"}
               </p>
+
               <p>سود: {values.profitPercent || "—"}</p>
             </div>
           </div>
@@ -148,7 +156,7 @@ export default function FinancialFiltersSheet({ children }: Props) {
               <Button
                 type="button"
                 onClick={handleSubmit(onSubmit)}
-                className="w-2/3 rounded-xl bg-primary font-bold text-white hover:bg-primary-dark"
+                className="w/2/3 rounded-xl bg-primary font-bold text-white hover:bg-primary-dark"
               >
                 اعمال فیلتر
               </Button>
