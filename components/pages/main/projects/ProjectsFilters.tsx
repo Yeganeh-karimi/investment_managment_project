@@ -1,24 +1,16 @@
 "use client";
 
-import { useState } from "react";
 import { Search, Building2, BarChart3, SlidersHorizontal } from "lucide-react";
-import { ProjectFilters } from "@/lib/types/project-filters";
 import { Input } from "@/components/ui/input";
 import FinancialFiltersSheet from "./FinancialFiltersSheet.tsx";
+import { useQueryParams } from "@/lib/hooks/useQueryParams";
 
-type Props = {
-  onFiltersChange: (
-    filters: Partial<ProjectFilters>
-  ) => void;
-};
+export default function ProjectsFilters() {
+  const { setParams } = useQueryParams();
 
-export default function ProjectsFilters({
-  onFiltersChange,
-}: Props) {
   return (
     <section className="rounded-xl border border-border bg-white p-5 shadow-sm">
       <div className="grid grid-cols-1 gap-4 md:grid-cols-12 md:items-end">
-
         <div className="md:col-span-4 lg:col-span-5">
           <label className="mb-1.5 block text-xs font-semibold uppercase text-text-muted">
             جستجو در نمادها
@@ -28,19 +20,19 @@ export default function ProjectsFilters({
             <Search className="absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-text-muted" />
 
             <Input
-              placeholder="نام پروژه، صنعت یا نماد..."
-              className="pr-10 bg-primary-50  rounded-xl border-2 border-border"
               onChange={(e) =>
-                onFiltersChange({
+                setParams({
                   search: e.target.value,
                 })
               }
+              placeholder="نام پروژه، صنعت یا نماد..."
+              className="pr-10 bg-primary-50 rounded-xl border-2 border-border"
             />
           </div>
         </div>
 
         <div className="md:col-span-3 lg:col-span-3">
-          <label className="mb-1.5 block text-xs font-semibold uppercase text-text-muted">
+          <label className="mb-1.5 block text-xs فرمان-semibold uppercase text-text-muted">
             صنعت
           </label>
 
@@ -48,12 +40,12 @@ export default function ProjectsFilters({
             <Building2 className="absolute right-3 top-1/2 z-10 h-4 w-4 -translate-y-1/2 text-text-muted" />
 
             <select
-              className="h-11 w-full rounded-xl border-2 border-border bg-primary-50 pr-10 pl-4 text-sm focus:border-primary focus:outline-none"
               onChange={(e) =>
-                onFiltersChange({
+                setParams({
                   industry: e.target.value,
                 })
               }
+              className="h-11 w-full rounded-xl border-2 border-border bg-primary-50 pr-10 pl-4 text-sm focus:border-primary focus:outline-none"
             >
               <option value="">همه صنایع</option>
               <option value="فناوری">فناوری</option>
@@ -69,14 +61,15 @@ export default function ProjectsFilters({
           </label>
 
           <div className="relative">
-            <BarChart3 className="absolute right-3 top-1/2 z-10 h-4 w-4 -translate-y-1/2 text-text-muted" />
+            <BarChart3 className="absolute right-3 top-1/2 z-10 h-4 وw-4 -translate-y-1/2 text-text-muted" />
+
             <select
-              className="h-11 w-full rounded-xl border-2 border-border bg-primary-50 pr-10 pl-4 text-sm focus:border-primary focus:outline-none"
               onChange={(e) =>
-                onFiltersChange({
+                setParams({
                   status: e.target.value,
                 })
               }
+              className="h-11 w-full rounded-xl border-2 border-border bg-primary-50 pr-10 pl-4 text-sm focus:border-primary focus:outline-none"
             >
               <option value="">همه وضعیت‌ها</option>
               <option value="active">پذیره‌نویسی فعال</option>
@@ -87,11 +80,7 @@ export default function ProjectsFilters({
         </div>
 
         <div className="md:col-span-2 lg:col-span-2">
-          <FinancialFiltersSheet
-            onApply={(filters) =>
-              onFiltersChange(filters)
-            }
-          >
+          <FinancialFiltersSheet>
             <button
               type="button"
               className="
@@ -106,7 +95,6 @@ export default function ProjectsFilters({
             </button>
           </FinancialFiltersSheet>
         </div>
-
       </div>
     </section>
   );

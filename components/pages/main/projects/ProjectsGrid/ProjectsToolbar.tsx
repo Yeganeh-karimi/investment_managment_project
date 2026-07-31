@@ -1,12 +1,12 @@
+
+
 import { LayoutGrid } from "lucide-react";
 
 type Props = {
   count: number;
 };
 
-export default function ProjectsToolbar({
-  count,
-}: Props) {
+export default function ProjectsToolbar({ count }: Props) {
   return (
     <div
       className="
@@ -25,9 +25,7 @@ export default function ProjectsToolbar({
       <div className="flex items-center gap-2">
         <LayoutGrid className="h-4 w-4 text-primary" />
 
-        <span className="font-bold">
-          فرصت‌های موجود
-        </span>
+        <span className="font-bold">فرصت‌های موجود</span>
       </div>
 
       <div

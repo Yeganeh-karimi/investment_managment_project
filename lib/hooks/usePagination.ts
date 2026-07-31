@@ -1,42 +1,29 @@
-import { useState } from "react"
+"use client";
 
-export function usePagination<T>(
-  data: T[],
-  itemsPerPage: number
+import { useRouter, useSearchParams } from "next/navigation";
+
+export function useUrlPagination(
+  pageParam = "page"
 ) {
-  const [currentPage, setCurrentPage] = useState(1)
+  const router = useRouter();
+  const searchParams = useSearchParams();
 
-  const totalPages = Math.ceil(
-    data.length / itemsPerPage
-  )
+  const currentPage = Number(
+    searchParams.get(pageParam) ?? 1
+  );
 
-  const paginatedData = data.slice(
-    (currentPage - 1) * itemsPerPage,
-    currentPage * itemsPerPage
-  )
+  const setPage = (page: number) => {
+    const params = new URLSearchParams(
+      searchParams.toString()
+    );
 
-  const nextPage = () => {
-    if (currentPage < totalPages) {
-      setCurrentPage((prev) => prev + 1)
-    }
-  }
+    params.set(pageParam, page.toString());
 
-  const prevPage = () => {
-    if (currentPage > 1) {
-      setCurrentPage((prev) => prev - 1)
-    }
-  }
-
-  const goToPage = (page: number) => {
-    setCurrentPage(page)
-  }
+    router.replace(`?${params.toString()}`);
+  };
 
   return {
     currentPage,
-    totalPages,
-    paginatedData,
-    nextPage,
-    prevPage,
-    goToPage,
-  }
+    setPage,
+  };
 }

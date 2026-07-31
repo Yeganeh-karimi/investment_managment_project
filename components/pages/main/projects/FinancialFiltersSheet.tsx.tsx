@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { useForm } from "react-hook-form";
+
 import {
   Sheet,
   SheetContent,
@@ -10,21 +11,12 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 
-import { ProjectFilters } from "@/lib/types/project-filters";
 import { Button } from "@/components/ui/button";
 import { SlidersHorizontal, RotateCcw } from "lucide-react";
+import { useQueryParams } from "@/lib/hooks/useQueryParams";
 
 type Props = {
   children?: React.ReactNode;
-
-  onApply: (
-    filters: Pick<
-      ProjectFilters,
-      "minCapital" |
-      "maxCapital" |
-      "profitPercent"
-    >
-  ) => void;
 };
 
 type FinancialFilters = {
@@ -33,18 +25,10 @@ type FinancialFilters = {
   profitPercent: string;
 };
 
-export default function FinancialFiltersSheet({
-  children,
-  onApply,
-}: Props) {
+export default function FinancialFiltersSheet({ children }: Props) {
   const [open, setOpen] = useState(false);
 
-  const {
-    register,
-    handleSubmit,
-    reset,
-    watch,
-  } = useForm<FinancialFilters>({
+  const { register, handleSubmit, reset, watch } = useForm<FinancialFilters>({
     defaultValues: {
       minCapital: "",
       maxCapital: "",
@@ -54,31 +38,20 @@ export default function FinancialFiltersSheet({
 
   const values = watch();
 
+  const { setParams, clear } = useQueryParams();
+
   const onSubmit = (data: FinancialFilters) => {
-    onApply({
-      minCapital: data.minCapital
-        ? Number(data.minCapital)
-        : null,
-
-      maxCapital: data.maxCapital
-        ? Number(data.maxCapital)
-        : null,
-
-      profitPercent: data.profitPercent
-        ? Number(data.profitPercent)
-        : null,
-    });
-
+    setParams(data);
     setOpen(false);
   };
 
-  const handleReset = () => reset();
+  const handleReset = () => {
+    reset();
+    clear();
+  };
 
   return (
-    <Sheet
-      open={open}
-      onOpenChange={setOpen}
-    >
+    <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
         {children ?? (
           <Button className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-primary text-white font-bold hover:bg-primary-dark">
@@ -138,9 +111,7 @@ export default function FinancialFiltersSheet({
 
           <div className="rounded-xl border border-border p-3 text-xs bg-white">
             <div className="mb-2 flex items-center justify-between">
-              <span className="text-text-muted">
-                پیش‌نمایش فیلتر
-              </span>
+              <span className="text-text-muted">پیش‌نمایش فیلتر</span>
 
               <button
                 type="button"
@@ -148,50 +119,50 @@ export default function FinancialFiltersSheet({
                 className="flex items-center gap-1 text-red-500 hover:text-red-600"
               >
                 <RotateCcw className="h-3 w-3" />
-                ریست
+                پاک کردن فیلترها
               </button>
             </div>
 
             <div className="space-y-1 text-[11px] text-gray-600">
               <p>
-                حداقل سرمایه:
-                {" "}
+                حداقل سرمایه:{" "}
                 {values.minCapital
                   ? Number(values.minCapital).toLocaleString("fa-IR")
                   : "—"}
               </p>
+
               <p>
-                حداکثر سرمایه:
-                {" "}
+                حداکثر سرمایه:{" "}
                 {values.maxCapital
                   ? Number(values.maxCapital).toLocaleString("fa-IR")
                   : "—"}
               </p>
+
               <p>سود: {values.profitPercent || "—"}</p>
             </div>
           </div>
-        </form>
 
-        <div className="absolute bottom-0 left-0 right-0 border-t border-gray-100 bg-white p-4">
-          <div className="flex gap-2">
-            <Button
-              type="button"
-              variant="outline"
-              onClick={handleReset}
-              className="w-1/3 rounded-xl"
-            >
-              ریست
-            </Button>
+          <div className="absolute bottom-0 left-0 right-0 border-t border-gray-100 bg-white p-4">
+            <div className="flex gap-2">
+              <Button
+                type="button"
+                variant="outline"
+                onClick={handleReset}
+                className="w-1/3 rounded-xl"
+              >
+                پاک کردن فیلتر ها
+              </Button>
 
-            <Button
-              type="button"
-              onClick={handleSubmit(onSubmit)}
-              className="w-2/3 rounded-xl bg-primary font-bold text-white hover:bg-primary-dark"
-            >
-              اعمال فیلتر
-            </Button>
+              <Button
+                type="button"
+                onClick={handleSubmit(onSubmit)}
+                className="w/2/3 rounded-xl bg-primary font-bold text-white hover:bg-primary-dark"
+              >
+                اعمال فیلتر
+              </Button>
+            </div>
           </div>
-        </div>
+        </form>
       </SheetContent>
     </Sheet>
   );
