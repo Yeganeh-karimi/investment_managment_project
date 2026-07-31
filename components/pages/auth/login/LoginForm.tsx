@@ -27,6 +27,11 @@ export default function LoginForm() {
   });
 
   const onSubmit = (data: LoginFormValues) => {
+    // TODO: Wire up the orval-generated login mutation here
+    // Example (once generated):
+    // const result = await useAuthLogin().mutateAsync(data);
+    // localStorage.setItem("auth_token", result.token);
+
     console.log(data);
   };
 
