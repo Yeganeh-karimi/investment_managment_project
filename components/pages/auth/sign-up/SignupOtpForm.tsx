@@ -1,6 +1,7 @@
 "use client";
 
-import { useForm, Controller } from "react-hook-form";
+import { useState } from "react";
+import { useForm, Controller, SubmitHandler } from "react-hook-form";
 import { useRouter } from "next/navigation";
 import { ArrowRight, ShieldCheck } from "lucide-react";
 
@@ -11,32 +12,69 @@ import {
 } from "@/components/ui/input-otp";
 
 import { OtpFormValues } from "@/lib/types/auth.types";
+import { authOtpVerifyCreate } from "@/lib/api/generated";
+
+import { saveSessionAction } from "@/lib/auth/auth.actions";
 
 type SignupOtpFormProps = {
   mobile: string;
   onBack: () => void;
 };
 
-export default function SignupOtpForm({
-  mobile,
-  onBack,
-}: SignupOtpFormProps) {
+export default function SignupOtpForm({ mobile, onBack }: SignupOtpFormProps) {
   const router = useRouter();
+
+  const [serverError, setServerError] = useState<string | null>(null);
 
   const {
     control,
     handleSubmit,
-    formState: { errors },
+    formState: { errors, isSubmitting },
   } = useForm<OtpFormValues>({
     defaultValues: {
       otp: "",
     },
   });
 
-  const onSubmit = (data: OtpFormValues) => {
-    console.log(data);
+  const onSubmit: SubmitHandler<OtpFormValues> = async (data) => {
+    setServerError(null);
 
-    router.push("/complete-user-information");
+    try {
+      const response = (await authOtpVerifyCreate({
+        phone_number: mobile,
+        code: data.otp,
+      })) as unknown as {
+        data?: {
+          access?: string;
+          refresh?: string;
+          token_type?: string;
+        };
+      };
+
+      const result = response?.data;
+
+      if (!result?.access || !result?.refresh) {
+        throw new Error("توکن‌های احراز هویت دریافت نشدند.");
+      }
+
+      await saveSessionAction(
+        result.access,
+        result.refresh,
+        result.token_type ?? "Bearer",
+      );
+
+      router.push("/complete-user-information");
+    } catch (error: any) {
+      console.error("OTP VERIFY ERROR:", error);
+
+      const message =
+        error?.response?.data?.detail ||
+        error?.response?.data?.message ||
+        error?.message ||
+        "کد تایید وارد شده صحیح نیست.";
+
+      setServerError(message);
+    }
   };
 
   return (
@@ -46,9 +84,7 @@ export default function SignupOtpForm({
           <ShieldCheck className="h-7 w-7 text-primary" />
         </div>
 
-        <h1 className="mb-2 text-2xl font-bold">
-          تایید کد یکبار مصرف
-        </h1>
+        <h1 className="mb-2 text-2xl font-bold">تایید کد یکبار مصرف</h1>
 
         <p className="text-sm text-text-muted">
           کد تایید به شماره {mobile} ارسال شد
@@ -71,6 +107,7 @@ export default function SignupOtpForm({
               maxLength={6}
               value={field.value}
               onChange={field.onChange}
+              disabled={isSubmitting}
             >
               <InputOTPGroup>
                 <InputOTPSlot index={0} />
@@ -90,17 +127,23 @@ export default function SignupOtpForm({
           </p>
         )}
 
+        {serverError && (
+          <p className="text-center text-xs text-red-500">{serverError}</p>
+        )}
+
         <button
           type="submit"
-          className="h-12 w-full rounded-lg bg-primary font-bold text-white transition-colors hover:bg-primary-dark"
+          disabled={isSubmitting}
+          className="h-12 w-full rounded-lg bg-primary font-bold text-white transition-colors hover:bg-primary-dark disabled:cursor-not-allowed disabled:opacity-60"
         >
-          تایید و ادامه
+          {isSubmitting ? "در حال بررسی..." : "تایید و ادامه"}
         </button>
 
         <button
           type="button"
           onClick={onBack}
-          className="flex w-full items-center justify-center gap-2 text-sm text-text-muted"
+          disabled={isSubmitting}
+          className="flex w-full items-center justify-center gap-2 text-sm text-text-muted disabled:opacity-50"
         >
           <ArrowRight className="h-4 w-4" />
           بازگشت

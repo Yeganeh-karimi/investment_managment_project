@@ -7,11 +7,7 @@ import {
   realPersonResolver,
 } from "@/lib/validation/real-person.validation";
 import { IdCard } from "lucide-react";
-import {
-  FormProvider,
-  SubmitHandler,
-  useForm,
-} from "react-hook-form";
+import { FormProvider, SubmitHandler, useForm } from "react-hook-form";
 import CompleteInformationCustomTitle from "../../../ui/CompleteInformationCustomTitle";
 import CompleteInformationFooter from "../../../ui/CompleteInformationFooter";
 import AuthenticationStatus from "./AuthenticationStatus";
@@ -75,15 +71,12 @@ export default function RealPersonForm() {
           />
         </div>
 
-
         <CompleteInformationCustomTitle
           title="تنظیم رمز عبور"
           icon={<IdCard />}
         />
 
-
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-
           <FormInputContext
             name="password"
             label="رمز عبور"
@@ -97,15 +90,11 @@ export default function RealPersonForm() {
             type="password"
             autoComplete="new-password"
           />
-
         </div>
-
 
         <ContactInformation />
 
-
         <AuthenticationStatus />
-
       </form>
 
       <CompleteInformationFooter
