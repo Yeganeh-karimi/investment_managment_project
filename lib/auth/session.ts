@@ -1,4 +1,3 @@
-
 import "server-only";
 
 import { cookies } from "next/headers";
@@ -17,9 +16,6 @@ const cookieOptions = {
   path: "/",
 };
 
-/**
- * ذخیره Session در Cookie
- */
 export async function setSession(
   accessToken: string,
   refreshToken: string,
@@ -28,8 +24,7 @@ export async function setSession(
 ): Promise<void> {
   const cookieStore = await cookies();
 
-  const expires =
-    expiresAt ?? new Date(Date.now() + 15 * 60 * 1000);
+  const expires = expiresAt ?? new Date(Date.now() + 15 * 60 * 1000);
 
   cookieStore.set(ACCESS_TOKEN_COOKIE, accessToken, {
     ...cookieOptions,
@@ -46,59 +41,35 @@ export async function setSession(
     expires,
   });
 
-  cookieStore.set(
-    ACCESS_TOKEN_EXPIRES_AT_COOKIE,
-    expires.toISOString(),
-    {
-      ...cookieOptions,
-      httpOnly: true,
-      expires,
-    },
-  );
+  cookieStore.set(ACCESS_TOKEN_EXPIRES_AT_COOKIE, expires.toISOString(), {
+    ...cookieOptions,
+    httpOnly: true,
+    expires,
+  });
 }
 
-/**
- * دریافت Access Token
- */
 export async function getSessionToken(): Promise<string | null> {
   const cookieStore = await cookies();
 
-  return (
-    cookieStore.get(ACCESS_TOKEN_COOKIE)?.value ?? null
-  );
+  return cookieStore.get(ACCESS_TOKEN_COOKIE)?.value ?? null;
 }
 
-/**
- * دریافت Refresh Token
- */
 export async function getRefreshToken(): Promise<string | null> {
   const cookieStore = await cookies();
 
-  return (
-    cookieStore.get(REFRESH_TOKEN_COOKIE)?.value ?? null
-  );
+  return cookieStore.get(REFRESH_TOKEN_COOKIE)?.value ?? null;
 }
 
-/**
- * دریافت نوع Token
- */
 export async function getTokenType(): Promise<string> {
   const cookieStore = await cookies();
 
-  return (
-    cookieStore.get(TOKEN_TYPE_COOKIE)?.value ?? "Bearer"
-  );
+  return cookieStore.get(TOKEN_TYPE_COOKIE)?.value ?? "Bearer";
 }
 
-/**
- * دریافت زمان انقضای Access Token
- */
 export async function getAccessTokenExpiresAt(): Promise<Date | null> {
   const cookieStore = await cookies();
 
-  const value = cookieStore.get(
-    ACCESS_TOKEN_EXPIRES_AT_COOKIE,
-  )?.value;
+  const value = cookieStore.get(ACCESS_TOKEN_EXPIRES_AT_COOKIE)?.value;
 
   if (!value) {
     return null;
@@ -109,9 +80,6 @@ export async function getAccessTokenExpiresAt(): Promise<Date | null> {
   return Number.isNaN(date.getTime()) ? null : date;
 }
 
-/**
- * دریافت Authorization Header
- */
 export async function getAuthorizationHeaderValue(): Promise<string | null> {
   const accessToken = await getSessionToken();
 
@@ -124,16 +92,10 @@ export async function getAuthorizationHeaderValue(): Promise<string | null> {
   return `${tokenType} ${accessToken}`;
 }
 
-/**
- * بررسی اینکه کاربر Session دارد یا نه
- */
 export async function isAuthenticated(): Promise<boolean> {
   return Boolean(await getSessionToken());
 }
 
-/**
- * پاک کردن کامل Session
- */
 export async function clearSession(): Promise<void> {
   const cookieStore = await cookies();
 
@@ -142,4 +104,3 @@ export async function clearSession(): Promise<void> {
   cookieStore.delete(TOKEN_TYPE_COOKIE);
   cookieStore.delete(ACCESS_TOKEN_EXPIRES_AT_COOKIE);
 }
-
