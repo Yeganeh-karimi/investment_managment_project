@@ -2,7 +2,13 @@ import { UserRoundSearch } from "lucide-react";
 import CompleteInformationCustomTitle from "../../../ui/CompleteInformationCustomTitle";
 import { VerifiedContactFields } from "../../../ui/VerifiedContactFields";
 
-export default function ContactInformation() {
+interface ContactInformationProps {
+  mobile: string;
+}
+
+export default function ContactInformation({
+  mobile,
+}: ContactInformationProps) {
   return (
     <>
       <CompleteInformationCustomTitle
@@ -10,7 +16,7 @@ export default function ContactInformation() {
         title="اطلاعات تماس"
       />
 
-      <VerifiedContactFields />
+      <VerifiedContactFields mobile={mobile} />
     </>
   );
 }

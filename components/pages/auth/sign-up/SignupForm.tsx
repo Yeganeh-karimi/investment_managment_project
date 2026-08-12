@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from "next/link";
@@ -7,13 +6,11 @@ import { useForm, SubmitHandler } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
 import { Input } from "@/components/ui/input";
-
+import { saveSignupContext } from "@/lib/auth/signup-context";
 import { SignupFormValues } from "@/lib/types/auth.types";
 import { signupSchema } from "@/lib/validation/auth.validation";
 
-import {
-  authRegisterCreate,
-} from "@/lib/api/generated/auth/auth";
+import { authRegisterCreate } from "@/lib/api/generated/auth/auth";
 
 type Props = {
   onSendOtp: (mobile: string) => void;
@@ -26,39 +23,36 @@ export default function SignupForm({ onSendOtp }: Props) {
     watch,
     formState: { errors, isSubmitting },
   } = useForm<SignupFormValues>({
-  resolver: zodResolver(signupSchema),
-  mode: "onBlur",
-  defaultValues: {
-    role: "investor",
-    terms: false,
-    mobile: "",
-  },
-});
+    resolver: zodResolver(signupSchema),
+    mode: "onBlur",
+    defaultValues: {
+      role: "investor",
+      terms: false,
+      mobile: "",
+    },
+  });
 
   const selectedRole = watch("role");
-
   const onSubmit: SubmitHandler<SignupFormValues> = async (data) => {
     try {
       const phoneNumber = data.mobile.startsWith("+98")
         ? data.mobile
         : `+98${data.mobile.replace(/^0/, "")}`;
 
-      const role =
-        data.role === "investor"
-          ? "INVESTOR"
-          : "PROJECT_OWNER";
+      const role = data.role === "investor" ? "INVESTOR" : "PROJECT_OWNER";
 
       await authRegisterCreate({
         phone_number: phoneNumber,
         role,
       });
 
+      await saveSignupContext(phoneNumber, data.role);
+
       onSendOtp(phoneNumber);
     } catch (error) {
       console.error("REGISTER ERROR:", error);
     }
   };
-
   return (
     <>
       <div className="mb-8 text-center">
@@ -75,11 +69,7 @@ export default function SignupForm({ onSendOtp }: Props) {
         </p>
       </div>
 
-      <form
-        onSubmit={handleSubmit(onSubmit)}
-        className="space-y-6"
-      >
-        {/* Mobile */}
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
         <div>
           <label className="mb-2 flex items-center gap-2 text-sm font-medium text-text-main">
             <Smartphone className="h-4 w-4" />
@@ -94,20 +84,16 @@ export default function SignupForm({ onSendOtp }: Props) {
           />
 
           {errors.mobile && (
-            <p className="mt-1 text-xs text-red-500">
-              {errors.mobile.message}
-            </p>
+            <p className="mt-1 text-xs text-red-500">{errors.mobile.message}</p>
           )}
         </div>
 
-        {/* Role */}
         <div>
           <h3 className="mb-3 text-sm font-bold text-text-main">
             انتخاب نقش کاربری
           </h3>
 
           <div className="grid grid-cols-2 gap-3">
-            {/* Investor */}
             <label className="cursor-pointer">
               <input
                 type="radio"
@@ -128,13 +114,10 @@ export default function SignupForm({ onSendOtp }: Props) {
               >
                 <TrendingUp className="mx-auto mb-2 h-6 w-6 text-primary" />
 
-                <span className="text-sm font-bold">
-                  سرمایه‌گذار
-                </span>
+                <span className="text-sm font-bold">سرمایه‌گذار</span>
               </div>
             </label>
 
-            {/* Project Owner */}
             <label className="cursor-pointer">
               <input
                 type="radio"
@@ -155,21 +138,16 @@ export default function SignupForm({ onSendOtp }: Props) {
               >
                 <Briefcase className="mx-auto mb-2 h-6 w-6 text-primary" />
 
-                <span className="text-sm font-bold">
-                  مجری پروژه
-                </span>
+                <span className="text-sm font-bold">مجری پروژه</span>
               </div>
             </label>
           </div>
 
           {errors.role && (
-            <p className="mt-2 text-xs text-red-500">
-              {errors.role.message}
-            </p>
+            <p className="mt-2 text-xs text-red-500">{errors.role.message}</p>
           )}
         </div>
 
-        {/* Terms */}
         <div>
           <label className="flex items-start gap-2 text-sm text-text-main">
             <input
@@ -177,14 +155,11 @@ export default function SignupForm({ onSendOtp }: Props) {
               className="mt-1 accent-primary"
               {...register("terms")}
             />
-
             قوانین و مقررات را می‌پذیرم
           </label>
 
           {errors.terms && (
-            <p className="mt-1 text-xs text-red-500">
-              {errors.terms.message}
-            </p>
+            <p className="mt-1 text-xs text-red-500">{errors.terms.message}</p>
           )}
         </div>
 
@@ -198,18 +173,12 @@ export default function SignupForm({ onSendOtp }: Props) {
       </form>
 
       <div className="mt-6 text-center text-sm">
-        <span className="text-text-muted">
-          حساب کاربری دارید؟
-        </span>
+        <span className="text-text-muted">حساب کاربری دارید؟</span>
 
-        <Link
-          href="/login"
-          className="mr-2 font-bold text-primary"
-        >
+        <Link href="/login" className="mr-2 font-bold text-primary">
           ورود به سامانه
         </Link>
       </div>
     </>
   );
 }
-

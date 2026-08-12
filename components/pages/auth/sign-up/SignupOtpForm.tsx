@@ -21,6 +21,35 @@ type SignupOtpFormProps = {
   onBack: () => void;
 };
 
+type OtpVerifyResponse = {
+  success: boolean;
+  data: {
+    access: string;
+    refresh: string;
+  };
+};
+
+type ApiErrorResponse = {
+  response?: {
+    data?: {
+      detail?: string;
+      message?: string;
+    };
+  };
+  message?: string;
+};
+
+function getErrorMessage(error: unknown): string {
+  const apiError = error as ApiErrorResponse;
+
+  return (
+    apiError.response?.data?.detail ||
+    apiError.response?.data?.message ||
+    apiError.message ||
+    "کد تایید وارد شده صحیح نیست."
+  );
+}
+
 export default function SignupOtpForm({ mobile, onBack }: SignupOtpFormProps) {
   const router = useRouter();
 
@@ -43,37 +72,24 @@ export default function SignupOtpForm({ mobile, onBack }: SignupOtpFormProps) {
       const response = (await authOtpVerifyCreate({
         phone_number: mobile,
         code: data.otp,
-      })) as unknown as {
-        data?: {
-          access?: string;
-          refresh?: string;
-          token_type?: string;
-        };
-      };
+        purpose: "LOGIN",
+      })) as unknown as OtpVerifyResponse;
 
-      const result = response?.data;
-
-      if (!result?.access || !result?.refresh) {
+      if (
+        !response.success ||
+        !response.data?.access ||
+        !response.data?.refresh
+      ) {
         throw new Error("توکن‌های احراز هویت دریافت نشدند.");
       }
 
-      await saveSessionAction(
-        result.access,
-        result.refresh,
-        result.token_type ?? "Bearer",
-      );
+      await saveSessionAction(response.data.access, response.data.refresh);
 
       router.push("/complete-user-information");
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error("OTP VERIFY ERROR:", error);
 
-      const message =
-        error?.response?.data?.detail ||
-        error?.response?.data?.message ||
-        error?.message ||
-        "کد تایید وارد شده صحیح نیست.";
-
-      setServerError(message);
+      setServerError(getErrorMessage(error));
     }
   };
 
